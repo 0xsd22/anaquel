@@ -14,6 +14,7 @@ jobs:
       - name: Demo isolation and application workflows
         run: |
           bundle exec ruby test/demo.rb
+          bundle exec ruby test/demo_video.rb
           bundle exec ruby test/sesiones_web.rb
           bundle exec ruby test/commitments.rb
           bundle exec ruby test/ventas_comparativo.rb

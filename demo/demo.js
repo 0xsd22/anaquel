@@ -16,6 +16,41 @@
   footer.append(about,repo);document.body.append(footer);
   const sizeFooter=()=>document.body.style.setProperty("--demo-footer-height",footer.getBoundingClientRect().height+"px");
   new ResizeObserver(sizeFooter).observe(footer);sizeFooter();
+  const videoDialog=document.createElement("dialog");videoDialog.className="demo-video-dialog";
+  videoDialog.setAttribute("aria-labelledby","demo-video-title");
+  const videoHeader=document.createElement("header"),videoTitle=document.createElement("h2");
+  videoTitle.id="demo-video-title";videoTitle.textContent="Conoce Anaquel";
+  const closeVideo=document.createElement("button");closeVideo.type="button";closeVideo.textContent="Cerrar";
+  closeVideo.setAttribute("aria-label","Cerrar video");
+  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="none";
+  video.setAttribute("aria-label","Video de demostración de Anaquel");
+  const videoFallback=document.createElement("a");videoFallback.href="/anaquel-demo.mp4";videoFallback.textContent="Abrir el video";
+  video.append(videoFallback);videoHeader.append(videoTitle,closeVideo);videoDialog.append(videoHeader,video);document.body.append(videoDialog);
+  let videoOpener=null;
+  function openVideo(event){
+    videoOpener=event.currentTarget;
+    if(document.querySelector("#nav-drawer[open]"))document.querySelector("#nav-close").click();
+    if(!video.getAttribute("src"))video.src="/anaquel-demo.mp4";
+    videoDialog.showModal();video.play().catch(()=>{});
+  }
+  closeVideo.onclick=()=>videoDialog.close();
+  videoDialog.addEventListener("close",()=>{
+    video.pause();
+    const focus=videoOpener?.getClientRects().length?videoOpener:document.querySelector("#menu-open");
+    focus?.focus({preventScroll:true});
+  });
+  videoDialog.addEventListener("click",event=>{
+    if(event.target!==videoDialog)return;
+    const r=videoDialog.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)videoDialog.close();
+  });
+  function videoButton(className){
+    const button=document.createElement("button");button.type="button";button.className=className;
+    button.textContent="Ver video";button.dataset.demoVideo="";button.setAttribute("aria-haspopup","dialog");
+    button.onclick=openVideo;return button;
+  }
+  const sidebar=document.querySelector("#section-bar");
+  if(sidebar)sidebar.append(videoButton("side-link demo-video-nav"));
   const form=document.querySelector("#login-form");
   const status=document.createElement("p");status.setAttribute("role","status");
   async function start(role,resetting=false){
@@ -48,7 +83,7 @@
       button.append(strong,small);button.addEventListener("click",async()=>{button.disabled=true;try{await start(role);}catch(e){status.textContent=e.message;}finally{button.disabled=false;}});roles.append(button);
     }
     const note=document.createElement("p");note.className="demo-note";note.textContent="Sin registro · Sesión renovada con tu actividad · Sin cobros ni envíos reales";
-    panel.append(eyebrow,heading,intro,roles,note,status);form.before(panel);form.hidden=true;
+    panel.append(eyebrow,heading,intro,videoButton("demo-video-cta"),roles,note,status);form.before(panel);form.hidden=true;
     const oldHeading=document.querySelector("#signin > h1");if(oldHeading)oldHeading.hidden=true;
   }
 })();
