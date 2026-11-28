@@ -6,11 +6,16 @@
   const reset=document.createElement("button");reset.type="button";reset.textContent="Reiniciar mi demo";
   bar.append(label,home,reset);document.body.prepend(bar);
   const footer=document.createElement("footer");footer.className="anaquel-demo-footer";
-  const brand=document.createElement("span");brand.textContent="Anaquel";
+  const about=document.createElement("div");about.className="demo-footer-about";
+  const brand=document.createElement("strong");brand.textContent="Anaquel";
+  const copy=document.createElement("span");copy.textContent="Código disponible en GitHub. Descárgalo y úsalo; no se permite revenderlo.";
+  about.append(brand,copy);
   const repo=document.createElement("a");repo.href="https://github.com/0xsd22/anaquel";
   repo.target="_blank";repo.rel="noopener noreferrer";repo.textContent="Ver código en GitHub ↗";
   repo.setAttribute("aria-label","Ver el código de Anaquel en GitHub (abre una pestaña nueva)");
-  footer.append(brand,repo);document.body.append(footer);
+  footer.append(about,repo);document.body.append(footer);
+  const sizeFooter=()=>document.body.style.setProperty("--demo-footer-height",footer.getBoundingClientRect().height+"px");
+  new ResizeObserver(sizeFooter).observe(footer);sizeFooter();
   const form=document.querySelector("#login-form");
   const status=document.createElement("p");status.setAttribute("role","status");
   async function start(role,resetting=false){
