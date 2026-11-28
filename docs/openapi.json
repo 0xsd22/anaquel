@@ -13648,7 +13648,7 @@
             "name": "origen",
             "in": "query",
             "required": false,
-            "description": "Seleccione pedidos operativos o entregas del archivo.",
+            "description": "Seleccione pedidos operativos o entregas históricas.",
             "schema": {
               "enum": [
                 "actual",

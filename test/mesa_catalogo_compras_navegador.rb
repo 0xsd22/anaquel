@@ -43,7 +43,7 @@ class MesaCatalogPurchaseCheck < MesaOperationCheck
     JS
     click_text(".mo-entry-form","Programar descuento");sees("Descuento registrado · $27.50",".mo-dialog")
     close;sees("$27.50",".mo-gridtable")
-    visit("pedidos-proveedor");click_text(".sp-links","Nuevo borrador")
+    visit("pedidos-proveedor");click_text(".sp-links","Nuevo pedido")
     @web.type("#mo-draft-search","EAN-00021"+ENTER);click_text(".mo-matches","Agregar");@web.type(".mo-lines input","3")
     click_text(".mo-dialog","Guardar borrador");sees("Aprobar y emitir pedido",".mo-dialog")
     assert(db.one("SELECT count(*) AS n FROM purchase_orders")["n"]==0,"revisión antes de emitir")

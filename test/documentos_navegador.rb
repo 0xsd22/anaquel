@@ -139,7 +139,7 @@ class DocumentRehearsal < BrowserRehearsal
       assert(!sign("almacen").include?("precios"),"almacén no administra precios")
       @web.click('#tabs a[href="/app/pedidos-proveedor"]')
       @web.until_js("gestión abre pedidos y entregas con la cuenta de almacén","return location.pathname==='/app/pedidos-proveedor' && !!document.querySelector('.sp-links')")
-      press("Nuevo borrador",".sp-links")
+      press("Nuevo pedido",".sp-links")
       @web.type("#mo-draft-search","DOC-01"+ENTER)
       press("Agregar",".mo-matches");@web.type(".mo-lines input","3")
       press("Guardar borrador",".mo-dialog")

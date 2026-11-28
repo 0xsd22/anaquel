@@ -54,3 +54,5 @@
 #salesDayContent h3{font-size:.92rem;margin:1rem 0 .4rem}
 #salesDayContent td,#salesDayContent th{vertical-align:top}
 #salesDayOpen{margin-top:1rem}
+
+@media(min-width:861px){#salesDashboard #salesMetrics:has(> div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}

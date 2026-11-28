@@ -553,7 +553,7 @@ window.MesaProducto=(()=>{
       for(const [k,v] of Object.entries({fuente:source(),desde:from.value,hasta:to.value,periodo:period.value}))url.searchParams.set(k,v);
       history.replaceState(history.state,"",url);
       const host=part("result");host.replaceChildren();part("status").textContent="Consultando ventas…";
-      part("range").textContent=(archive()?"Archivo histórico":"Operación actual")+" · "+date(from.value)+" – "+date(to.value)+(archive() && to.value===publication.fin?". La última jornada del archivo puede ser parcial.":"");
+      part("range").textContent=(archive()?"Archivo histórico":"Operación actual")+" · "+date(from.value)+" – "+date(to.value)+(archive() && to.value===publication.fin?". El último turno del archivo puede ser parcial.":"");
       try{
         const data=await ctx.api(read("/informes/ventas/articulos",current));
         if(!live() || ticket!==stamp)return;

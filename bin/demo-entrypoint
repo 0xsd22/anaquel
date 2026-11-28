@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+# Initialize the mounted demo directory, then run the server unprivileged.
+if [ "$(id -u)" = "0" ]; then
+  if [ -n "${ANAQUEL_DEMO_DATA_DIR:-}" ]; then
+    mkdir -p -- "$ANAQUEL_DEMO_DATA_DIR"
+    chown nobody:nogroup "$ANAQUEL_DEMO_DATA_DIR"
+    chmod 700 "$ANAQUEL_DEMO_DATA_DIR"
+  fi
+  exec gosu nobody "$@"
+fi
+exec "$@"

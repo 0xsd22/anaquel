@@ -48,15 +48,15 @@ window.MesaPedidosProveedor=(()=>{
     }
     const header=node(page,"header",null,"mesa-hero");const heading=node(header,"div");
     node(heading,"h1",id?(archive?"Entrega histórica de proveedor":params.has("recepcion")?"Remisión de proveedor":"Pedido de proveedor"):"Pedidos y entregas");
-    if(id)link(heading,params.has("recepcion")?"Ver pedido completo":archive?"Volver a entregas del archivo":"Volver a pedidos y entregas",route,params.has("recepcion")?{...criteria,id}:criteria);
+    if(id)link(heading,params.has("recepcion")?"Ver pedido completo":archive?"Volver a entregas históricas":"Volver a pedidos y entregas",route,params.has("recepcion")?{...criteria,id}:criteria);
     else{
       if(!archive && write){
         const nav=node(header,"div",null,"sp-links");
-        button(nav,"Nuevo borrador",operations.create,true);
+        button(nav,"Nuevo pedido",operations.create,true);
         link(nav,"Recibir PDF o Excel","inventario",{vista:"importar"});
       }
       const sources=node(page,"nav",null,"sp-sources");sources.setAttribute("aria-label","Listas de pedidos y entregas");
-      const tabs=[["Operación actual","actual"],...(write?[["Borradores de pedido","borradores"]]:[]),["Entregas del archivo","historico"]];
+      const tabs=[["Operación actual","actual"],...(write?[["Borradores de pedido","borradores"]]:[]),["Entregas históricas","historico"]];
       for(const [label,source] of tabs){
         const a=link(sources,label,route,viewParams(source,params.get("q")));
         a.dataset.orderSource=source;if(source===(archive?"historico":drafts?"borradores":"actual"))a.setAttribute("aria-current","page");

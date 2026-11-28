@@ -133,10 +133,10 @@
 .ms-sales .ms-trend-heading h2,.ms-sales .ms-ranking h2,.ms-sales .ms-list h2{color:#293956}
 @media(min-width:950px){.ms-overview{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
 @media(max-width:480px){.ms-sales .ms-kpis .mesa-kpi{border:0;border-bottom:1px solid #ded5c9}.ms-sales .ms-kpis .mesa-kpi:last-child{border:0}}
-.ms-sales .ms-kpis:has(.ms-ticket-rule){grid-template-columns:repeat(4,minmax(0,1fr))}
+.ms-sales .ms-kpis:has(> .mesa-kpi:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
 .ms-sales .ms-ticket-rule{display:block;color:var(--muted);font-size:.72rem;line-height:1.4;margin-top:.3rem}
-@media(max-width:900px){.ms-sales .ms-kpis:has(.ms-ticket-rule){grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.ms-sales .ms-kpis:has(.ms-ticket-rule){grid-template-columns:1fr}.ms-sales .ms-kpis .mesa-kpi:has(.ms-ticket-rule){display:grid;grid-template-columns:auto 1fr}.ms-sales .mesa-kpi:has(.ms-ticket-rule) dd{justify-self:end;max-width:100%}.ms-sales .ms-ticket-rule{grid-column:1 / -1}}
+@media(max-width:900px){.ms-sales .ms-kpis:has(> .mesa-kpi:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ms-sales .ms-kpis:has(> .mesa-kpi:nth-child(4)){grid-template-columns:1fr}.ms-sales .ms-kpis .mesa-kpi:has(.ms-ticket-rule){display:grid;grid-template-columns:auto 1fr}.ms-sales .mesa-kpi:has(.ms-ticket-rule) dd{justify-self:end;max-width:100%}.ms-sales .ms-ticket-rule{grid-column:1 / -1}}
 @media(max-width:480px){.ms-sales .ms-sales-head{padding:.8rem .95rem;gap:.55rem;margin-bottom:.8rem}
 .ms-sales .ms-sales-head h1{font-size:2.15rem}.ms-sales .ms-sales-head p{font-size:.76rem;margin-top:.12rem}
 .ms-sales .ms-sales-head .ms-source{display:flex;align-items:center;gap:.65rem}.ms-sales-head .ms-source select{flex:1;min-width:0}}

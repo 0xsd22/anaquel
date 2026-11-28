@@ -7,18 +7,23 @@ require_relative "seed"
 # fiscal certificates, archive directories or external PAC clients are used.
 class DemoServer
   COOKIE="anaquel_demo"
-  def initialize(limit:30,ttl:7200)
+  def initialize(limit:30,ttl:86400,root:nil)
     raise ArgumentError unless limit.between?(1,100) && ttl.between?(60,86400)
     @limit,@ttl=limit,ttl
-    @root=Dir.mktmpdir("anaquel-demo-")
+    @temporary=root.nil?
+    @root=root ? File.expand_path(root) : Dir.mktmpdir("anaquel-demo-")
+    FileUtils.mkdir_p(@root,mode:0700)
     @sessions={};@mutex=Mutex.new
     @template=File.join(@root,"template.sqlite")
-    @counts=DemoSeed.populate(@template)
+    fresh=File.join(@root,"template-"+SecureRandom.hex(8)+".sqlite")
+    @counts=DemoSeed.populate(fresh)
+    File.rename(fresh,@template)
     @static=App.new(@template,{})
+    restore_sessions unless @temporary
   end
 
   def close
-    @mutex.synchronize {FileUtils.remove_entry_secure(@root) if File.directory?(@root)}
+    @mutex.synchronize {FileUtils.remove_entry_secure(@root) if @temporary && File.directory?(@root)}
   end
 
   def call(req,res)
@@ -29,12 +34,17 @@ class DemoServer
     @mutex.synchronize do
       now=Time.now.to_i
       @sessions.delete_if do |id,s|
-        expired=s[:expires]<=now
+        expired=s[:expires]<=now || s[:deadline]<=now
         FileUtils.remove_entry_secure(s[:dir]) if expired
         expired
       end
-      id=req.cookies.find{|c|c.name==COOKIE}&.value
+      token=req.cookies.find{|c|c.name==COOKIE}&.value
+      id=token && Digest::SHA256.hexdigest(token)
       session=@sessions[id]
+      if session && session[:expires] < [now+@ttl-5,session[:deadline]].min
+        session[:expires]=[now+@ttl,session[:deadline]].min
+        persist_session(session)
+      end
       if req.request_method=="GET" && req.path=="/health"
         res["Content-Type"]="application/json"
         res.body=JSON.generate(status:"ok",mode:"demo")
@@ -55,8 +65,10 @@ class DemoServer
         end
         unless session
           return error(res,503,"La demo está ocupada. Vuelva a intentarlo en unos minutos.") if @sessions.size>=@limit
-          id=SecureRandom.hex(32)
-          dir=Dir.mktmpdir("visitor-",@root)
+          token=SecureRandom.hex(32)
+          id=Digest::SHA256.hexdigest(token)
+          dir=File.join(@root,"visitor-"+id)
+          Dir.mkdir(dir,0700)
           path=File.join(dir,"demo.sqlite")
           FileUtils.cp(@template,path)
           # Expiry dates are relative to the visitor's first visit.
@@ -65,11 +77,12 @@ class DemoServer
           db.close
           keys=DemoSeed::ROLES.keys.to_h{|r|[r,SecureRandom.urlsafe_base64(32)]}
           actors=keys.to_h{|r,k|[Digest::SHA256.hexdigest(k),DemoSeed.actor(r)]}
-          session={dir:dir,path:path,keys:keys,app:App.new(path,actors,store_class:DemoStore),expires:now+@ttl}
+          session={dir:dir,path:path,keys:keys,app:App.new(path,actors,store_class:DemoStore),expires:now+@ttl,deadline:now+WebSessions::MAX_SECONDS}
           @sessions[id]=session
+          persist_session(session)
         end
         secure=local_host?(req) ? "" : "; Secure"
-        res["Set-Cookie"]="#{COOKIE}=#{id}; Path=/; HttpOnly; SameSite=Strict; Max-Age=#{session[:expires]-now}#{secure}"
+        res["Set-Cookie"]="#{COOKIE}=#{token}; Path=/; HttpOnly; SameSite=Strict#{secure}"
         res["Content-Type"]="application/json"
         res.body=JSON.generate(key:session[:keys].fetch(role),role:role,expires_at:session[:expires])
       elsif req.request_method=="GET" && %w[/demo.js /demo.css].include?(req.path)
@@ -92,6 +105,34 @@ class DemoServer
   end
 
   private
+  def persist_session(session)
+    data={keys:session[:keys],expires:session[:expires],deadline:session[:deadline]}
+    path=File.join(session[:dir],"session.json")
+    File.open(path+".tmp","w",0600){|f|f.write(JSON.generate(data))}
+    File.rename(path+".tmp",path)
+  end
+
+  def restore_sessions
+    Dir.children(@root).grep(/\Avisitor-[a-f0-9]{64}\z/).each do |name|
+      dir=File.join(@root,name)
+      begin
+        data=JSON.parse(File.read(File.join(dir,"session.json")))
+        if data.fetch("expires")<=Time.now.to_i || data.fetch("deadline")<=Time.now.to_i
+          FileUtils.remove_entry_secure(dir)
+          next
+        end
+        keys=data.fetch("keys")
+        raise KeyError unless keys.keys.sort==DemoSeed::ROLES.keys.sort
+        path=File.join(dir,"demo.sqlite")
+        raise KeyError unless File.file?(path)
+        actors=keys.to_h{|role,key|[Digest::SHA256.hexdigest(key),DemoSeed.actor(role)]}
+        @sessions[name.delete_prefix("visitor-")]={dir:dir,path:path,keys:keys,app:App.new(path,actors,store_class:DemoStore),expires:data.fetch("expires"),deadline:data.fetch("deadline")}
+      rescue JSON::ParserError,KeyError,Errno::ENOENT
+        FileUtils.remove_entry_secure(dir)
+      end
+    end
+  end
+
   def local_host?(req)
     req["host"].to_s.match?(/\A(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?\z/)
   end

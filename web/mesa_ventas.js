@@ -73,9 +73,9 @@ window.MesaVentas=(()=>{
     const root=ctx.root,e=ctx.esc;
     root.innerHTML=`<section class="ms-sales" aria-labelledby="ms-sales-title">
       <header class="ms-sales-head"><div><h1 id="ms-sales-title">Ventas</h1><p data-ms="context">Consultando ventas…</p></div>
-      <div class="ms-header-actions"><button type="button" class="mesa-button" data-ms="toCash" hidden>Abrir punto de venta</button><label class="ms-source">Fuente<select data-ms="source"><option value="archivo">Historial de la tienda</option><option value="piloto">Caja del piloto</option></select></label></div></header>
+      </header>
       <nav class="ms-area-tabs" aria-label="Ventas por área de negocio" data-ms="areaTabs"></nav>
-      <form class="ms-filters" data-ms="filters"><div class="ms-ranges" role="group" aria-label="Período de ventas"><button type="button" data-range="day">Última jornada</button><button type="button" data-range="month">Mes a la fecha</button><button type="button" data-range="7">7 días</button><button type="button" data-range="cerrados">30 días cerrados</button><button type="button" data-range="30">30 días al corte</button><button type="button" data-range="90">90 días</button><button type="button" data-range="custom">Por fechas</button></div>
+      <form class="ms-filters" data-ms="filters"><div class="ms-ranges" role="group" aria-label="Período de ventas"><button type="button" data-range="day">Último turno</button><button type="button" data-range="month">Mes a la fecha</button><button type="button" data-range="7">7 días</button><button type="button" data-range="cerrados">30 días cerrados</button><button type="button" data-range="30">30 días al corte</button><button type="button" data-range="90">90 días</button><button type="button" data-range="custom">Por fechas</button></div>
       <label class="ms-source ms-baseline">Comparar con<select data-ms="compare"><option value="anual">Mismo período del año anterior</option><option value="anterior">Período anterior</option><option value="ninguno">Sin comparación</option></select></label><div data-ms="custom" class="ms-dates" hidden><label>Desde<input type="date" data-ms="from" required></label><label>Hasta<input type="date" data-ms="to" required></label><button class="mesa-button" type="submit">Aplicar</button></div><span data-ms="period"></span></form>
       <p data-ms="comparisonDates" class="ms-comparison-dates" role="status"></p><div data-ms="bookFilters"></div>
       <div class="ms-analysis-source"><label class="ms-source" data-ms="basisLabel">Ver ventas por<select data-ms="basis"><option value="caja">Documentos de caja</option><option value="articulos">Artículos vendidos</option></select></label><button type="button" data-ms="clearScope" class="ms-link" hidden>Quitar filtros y ver toda la caja</button></div>
@@ -199,7 +199,7 @@ window.MesaVentas=(()=>{
       const start=value==="day"?end:value==="month"?end.slice(0,8)+"01":move(end,1-(value==="cerrados"?30:Number(value)));q("from").value=isArchive() && start<publication.inicio?publication.inicio:start;
     }
     function chooseSource(){
-      source=q("source").value;box.querySelector('[data-range="day"]').textContent=isArchive()?"Última jornada":"Hoy";q("toCash").hidden=isArchive() || ctx.member.role!=="gerencia";
+      box.querySelector('[data-range="day"]').textContent=isArchive()?"Último turno":"Hoy";
       q("context").textContent=isArchive()?"Archivo hasta el "+date(publication.fin):"";
       q("context").hidden=!isArchive();
       for(const k of ["from","to"]){q(k).min=isArchive()?publication.inicio:"";q(k).max=isArchive()?publication.fin:localDay.format(new Date());}
@@ -224,7 +224,7 @@ window.MesaVentas=(()=>{
     async function openArticleDocuments(article,start,end,offset=0,order={key:"dia",dir:"desc"}){
       const stamp=++drillRevision,alive=()=>active() && stamp===drillRevision && dialog.open;
       setDetail(start,article.titulo||article.codigo||article.articulo);
-      q("detailTag").textContent=(isArchive()?"Historial de la tienda":"Caja del piloto")+" · "+date(start)+(start===end?"":" — "+date(end));
+      q("detailTag").textContent=(isArchive()?"Historial de la tienda":"Ventas de la tienda")+" · "+date(start)+(start===end?"":" — "+date(end));
       const productUrl="/app/producto?"+new URLSearchParams({id:article.articulo,fuente:isArchive()?"historico":"actual",desde:start,hasta:end});
       if(isArchive() && publication.resumen_comercial){
         detail.innerHTML='<a class="ms-link" data-sales-product href="'+e(productUrl)+'">Ver evolución del producto</a>';
@@ -312,7 +312,7 @@ window.MesaVentas=(()=>{
       if(!comparisonCache.has(path))comparisonCache.set(path,ctx.api(path));
       return comparisonCache.get(path);
     }
-    const periodName=p=>p.fuente==="historico"?"Historial de la tienda":"Caja del piloto";
+    const periodName=p=>p.fuente==="historico"?"Historial de la tienda":"Ventas de la tienda";
     const currency=p=>p.unidad_monetaria==="MXN"?"MXN":"de origen";
     const retail=value=>money((value<0n?-1n:1n)*(((value<0n?-value:value)+50n)/100n)*100n);
     const pretty=(value,monetary,ticket=false)=>monetary?(ticket?retail:money)(value):nfmt.format(value);
@@ -334,7 +334,7 @@ window.MesaVentas=(()=>{
       const coverage=p=>p.cobertura==="sin_datos"?" · sin datos":p.cobertura==="parcial"?
         " · datos parciales"+(p.desde_cubierto&&p.hasta_cubierto?" del "+date(p.desde_cubierto)+" al "+date(p.hasta_cubierto):""):"";
       const extra=data.dias_base_sin_par?.length?" El período anterior incluye "+data.dias_base_sin_par.map(r=>date(r.dia_base)).join(", ")+" sin equivalente diario.":"";
-      const partial=p=>p.dias_parciales?.length?" · jornada parcial "+p.dias_parciales.map(d=>date(d,true)).join(", "):"";
+      const partial=p=>p.dias_parciales?.length?" · turno parcial "+p.dias_parciales.map(d=>date(d,true)).join(", "):"";
       const source=data.base.fuente!==data.actual.fuente?" · "+periodName(data.base):"";
       const currentCoverage=coverage(data.actual)+partial(data.actual);
       return "Período anterior · "+range(data.base)+source+coverage(data.base)+partial(data.base)+"."+(currentCoverage?" Período actual"+currentCoverage+".":"")+extra;
@@ -351,7 +351,7 @@ window.MesaVentas=(()=>{
         if(data.actual.cobertura==="sin_datos")q("status").textContent="Sin datos para estas fechas.";
         q("net").textContent=now?.importe==null?"Sin datos":money(units(now.importe));
         q("comparison").textContent=off?"":comparisonText(data,now?.importe,prior?.importe,true);
-        const fields=articleView?["unidades","articulos","documentos"]:["positivos","negativos","documentos","ticket_medio"];
+        const fields=articleView?["unidades","articulos","documentos"]:isArchive()?["positivos","documentos","ticket_medio"]:["positivos","negativos","documentos","ticket_medio"];
         q("kpis").querySelectorAll(".ms-kpi-compare").forEach((el,i)=>{
           const key=fields[i],monetary=!articleView&&key!=="documentos";
           el.previousElementSibling.textContent=now?.[key]==null?(key==="ticket_medio"?"Sin tickets":"Sin datos"):monetary?(key==="ticket_medio"?retail:money)(units(now[key])):nfmt.format(now[key]);
@@ -394,13 +394,13 @@ window.MesaVentas=(()=>{
       try{
         if(!from || !to || from>to || q("from").min && from<q("from").min || to>q("to").max)throw Error("Revise las fechas del período.");
         const archive=isArchive(),start=from,end=to,n=countDays(start,end);
-        if(!archive && !articleView && n>366)throw Error("Consulte hasta 366 días de la caja del piloto a la vez.");
+        if(!archive && !articleView && n>366)throw Error("Consulte hasta 366 días de la operación actual a la vez.");
         remember();ranking.load();loadSeries();
         if(articleView){
           const data=await fetchItemPage(0);
           if(!alive())return;
           q("period").textContent=(preset==="cerrados"?"Días cerrados · ":"")+date(start)+" — "+date(end);
-          q("status").textContent=(!Number(data.totales.articulos)?"Sin ventas para estos filtros. ":"")+(archive && end===publication.fin?"La última jornada del archivo puede ser parcial.":!archive && end===localDay.format(new Date())?"La jornada de hoy sigue abierta.":"");
+          q("status").textContent=(!Number(data.totales.articulos)?"Sin ventas para estos filtros. ":"")+(archive && end===publication.fin?"El último turno del archivo puede ser parcial.":!archive && end===localDay.format(new Date())?"El turno de hoy sigue abierto.":"");
           await Promise.all([renderArticles(data),comparePeriods(alive)]);
           return;
         }
@@ -409,10 +409,10 @@ window.MesaVentas=(()=>{
         if(!alive())return;
         result=assemble(archive,sales,pay);
         q("period").textContent=(preset==="cerrados"?"Días cerrados · ":"")+date(start)+" — "+date(end);
-        q("status").textContent=(!result.days.size?"Sin movimientos registrados en estas fechas. ":"")+(archive && end===publication.fin?"La última jornada del archivo puede ser parcial.":"");
+        q("status").textContent=(!result.days.size?"Sin movimientos registrados en estas fechas. ":"")+(archive && end===publication.fin?"El último turno del archivo puede ser parcial.":"");
         q("net").textContent=result.days.size?money(result.net):"Consultando…";
-        q("kpis").innerHTML=[[archive?"Ventas en positivo":"Ventas cobradas",money(result.positive)], [archive?"Importes en negativo":"Devoluciones",money(result.negative)],["Documentos",nfmt.format(result.documents)],["Promedio por ticket","…"]]
-          .map(([label,v],i)=>'<div class="mesa-kpi"><dt>'+label+'</dt><dd><span data-kpi-now>'+e(v)+'</span><small class="ms-kpi-compare"></small></dd>'+(i===3?'<small class="ms-ticket-rule" data-ms="ticketRule"></small>':'')+'</div>').join("");
+        q("kpis").innerHTML=[[archive?"Ventas en positivo":"Ventas cobradas",money(result.positive)], ...(!archive?[["Devoluciones",money(result.negative)]]:[]),["Documentos",nfmt.format(result.documents)],["Promedio por ticket","…"]]
+          .map(([label,v])=>'<div class="mesa-kpi"><dt>'+label+'</dt><dd><span data-kpi-now>'+e(v)+'</span><small class="ms-kpi-compare"></small></dd>'+(label==="Promedio por ticket"?'<small class="ms-ticket-rule" data-ms="ticketRule"></small>':'')+'</div>').join("");
         q("body").hidden=false;drawChart();drawPayments();
         await Promise.all([renderDetail(),comparePeriods(alive)]);
       }catch(err){if(alive()){q("status").textContent=err.message;q("retry").hidden=false;}}
@@ -540,7 +540,7 @@ window.MesaVentas=(()=>{
     }
     const dialog=q("detail"),detail=q("detailBody");
     function setDetail(day,title){
-      q("detailTag").textContent=(isArchive()?"Historial de la tienda":"Caja del piloto")+" · "+date(day);
+      q("detailTag").textContent=(isArchive()?"Historial de la tienda":"Ventas de la tienda")+" · "+date(day);
       box.querySelector("#ms-detail-title").textContent=title;
       if(!dialog.open)dialog.showModal();
     }
@@ -654,17 +654,15 @@ window.MesaVentas=(()=>{
       }catch(err){if(stamp===drillRevision&&active()&&dialog.open)detailError(pane,err,()=>openNative(day,d,offset,back));}
     }
     async function init(){
-      q("retry").hidden=true;q("source").disabled=true;
+      q("retry").hidden=true;
       for(const b of box.querySelectorAll("[data-range]"))b.disabled=true;
       try{
         if(ctx.member.historia_migrada)publication=await ctx.api("/historia");
         if(!active())return;
         const requested=saved.get("fuente");
-        source=requested==="piloto"?"piloto":publication?"archivo":"piloto";
-        q("source").value=source;
+        source=publication?"archivo":"piloto";
         q("metric").value=({documentos:"documents",unidades:"units"})[saved.get("grafica")]||"net";
-        q("source").querySelector('[value="archivo"]').disabled=!publication;
-        q("source").disabled=false;for(const b of box.querySelectorAll("[data-range]"))b.disabled=false;
+        for(const b of box.querySelectorAll("[data-range]"))b.disabled=false;
         chooseSource();
         if(!saved.has("desde")&&!saved.has("hasta")&&!saved.has("periodo")){
           if(isArchive()&&publication.inicio===publication.fin)applyPreset("day",false);
@@ -688,17 +686,12 @@ window.MesaVentas=(()=>{
         }
         await load();
       }catch(err){
-        if(active()){q("source").disabled=false;q("status").textContent=err.message;q("retry").hidden=false;}
+        if(active()){q("status").textContent=err.message;q("retry").hidden=false;}
       }
     }
     box.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{storeSelection=true;applyPreset(b.dataset.range);if(preset!=="custom")load();});
     q("compare").onchange=()=>{storeSelection=true;load();};
-    q("filters").onsubmit=ev=>{ev.preventDefault();storeSelection=true;load();};q("source").onchange=()=>{
-      storeSelection=true;
-      if(q("source").value==="archivo" && !publication){init();return;}
-      for(const b of box.querySelectorAll("[data-range]"))b.disabled=false;
-      chooseSource();load();
-    };
+    q("filters").onsubmit=ev=>{ev.preventDefault();storeSelection=true;load();};
     q("export").onclick=async()=>{
       const stamp=revision,b=q("export");b.disabled=true;
       try{await ctx.csv(articleQuery(from,to,0)+"&format=csv","anaquel-ventas-articulos-"+from+"-"+to+".csv");}
@@ -720,8 +713,7 @@ window.MesaVentas=(()=>{
     q("basis").onchange=()=>{articleView=q("basis").value==="articulos";storeSelection=true;load();};
     q("clearScope").onclick=()=>{exact="";articleView=false;storeSelection=true;bookFilters.reset(false);load();};
     q("metric").onchange=()=>{storeSelection=true;if(result){drawChart();remember();}};
-    q("retry").onclick=()=>q("source").value==="archivo" && !publication?init():load();
-    q("toCash").onclick=()=>ctx.work("caja");
+    q("retry").onclick=()=>!publication?init():load();
     q("close").onclick=()=>dialog.close();dialog.onclose=()=>{drillRevision++;detail.replaceChildren();};
     await init();
   }

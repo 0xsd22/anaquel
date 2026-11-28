@@ -15,7 +15,7 @@ bundle exec ruby bin/demo.rb
 
 Abre <http://127.0.0.1:9292> y elige Gerencia, Caja, Almacén o Contabilidad. No necesitas crear una cuenta ni configurar una base de datos.
 
-Cada navegador recibe un espacio temporal independiente con 48 libros ficticios, 180 ventas de los últimos 30 días, apartados, consignaciones, pedidos, una recepción parcial, una promoción y solicitudes de factura. **Reiniciar mi demo** elimina únicamente ese espacio. Los espacios vencen a las dos horas y se pierden al reiniciar el servidor. No introduzcas datos reales en la demo.
+Cada navegador recibe un espacio temporal independiente con 48 libros ficticios, 180 ventas de los últimos 30 días, apartados, consignaciones, pedidos, una recepción parcial, una promoción y solicitudes de factura. **Reiniciar mi demo** elimina únicamente ese espacio. Los espacios se renuevan con la actividad, vencen tras 24 horas sin uso y tienen una duración máxima de 7 días. Con `ANAQUEL_DEMO_DATA_DIR` en un volumen persistente sobreviven a reinicios y despliegues; sin esa opción se eliminan al reiniciar el servidor. No introduzcas datos reales en la demo.
 
 La facturación individual permite generar, descargar e imprimir comprobantes de simulación. Los XML usan `urn:anaquel:demo`: **no son CFDI, no tienen validez fiscal y no se envían al SAT ni a un PAC**. El timbrado real, las cancelaciones ante un proveedor, las facturas globales firmadas y los archivos históricos de otra instalación requieren una integración y datos propios; no se representan como operaciones reales en la demo.
 
@@ -51,7 +51,8 @@ Para acceso local a ese contenedor usa <http://localhost:9292>. El servidor exig
 | `PORT` | `9292` local; `8080` en Docker |
 | `BIND` | `127.0.0.1` local; `0.0.0.0` en Docker |
 | `ANAQUEL_DEMO_MAX_SESSIONS` | `30` visitantes simultáneos |
-| `ANAQUEL_DEMO_TTL` | `7200` segundos |
+| `ANAQUEL_DEMO_TTL` | `86400` segundos de inactividad |
+| `ANAQUEL_DEMO_DATA_DIR` | Opcional: directorio privado en un volumen persistente |
 
 ## Instalación propia
 

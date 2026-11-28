@@ -840,7 +840,7 @@ window.MesaOperaciones=(()=>{
     }
     if(section==="apartados" && /^[0-9a-f-]{36}$/i.test(ctx.params.get("apartado")||""))holdDetail(ctx.params.get("apartado"));
     function lineDocument(reserve){
-      const {dialog,content,notice,close}=modal(reserve?"Nuevo apartado":"Nuevo borrador de pedido");
+      const {dialog,content,notice,close}=modal(reserve?"Nuevo apartado":"Nuevo pedido");
       const chosen=new Map();let searchVersion=0,pendingPicks=0;
       const search=node(content,"form",null,"mo-find");
       const field=node(node(search,"label","Título, autor, ISBN o código"),"input");field.type="search";field.required=true;field.maxLength=120;field.id=reserve?"mo-hold-search":"mo-draft-search";

@@ -342,7 +342,7 @@ const staffDocuments = (() => {
     if(book)draw(book);
   }
   const tasks={
-    compras:()=>canStock()?[["Nuevo borrador",newDraft],["Revisar borradores",drafts],["Buscar pedido",orders]]:[["Buscar pedido",orders]],
+    compras:()=>canStock()?[["Nuevo pedido",newDraft],["Revisar borradores",drafts],["Buscar pedido",orders]]:[["Buscar pedido",orders]],
     apartados:()=>canCash()?[["Nuevo apartado",newHold],["Buscar apartado",holds]]:[["Buscar apartado",holds]],
     precios:()=>[["Precio de lista",a=>pricing(a,false)],["Descuento por período",a=>pricing(a,true)]]
   };
@@ -381,7 +381,7 @@ const staffDocuments = (() => {
       return value;
     };
     const action=params.get("accion");
-    if(action==="nuevo" && id==="compras" && canStock())run=newDraft(screen("Nuevo borrador"));
+    if(action==="nuevo" && id==="compras" && canStock())run=newDraft(screen("Nuevo pedido"));
     else if(action==="nuevo" && id==="apartados" && canCash())run=newHold(screen("Nuevo apartado"));
     else if(id==="precios" && action==="descuento" && !params.has("articulo"))run=pricing(screen("Descuento por período"),true);
     else if(id==="compras" && params.has("borrador"))run=Promise.resolve().then(()=>openDraft(documentId("borrador")));

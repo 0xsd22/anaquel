@@ -1,4 +1,5 @@
 require "minitest/autorun"
+require "minitest/mock"
 require_relative "../demo/server"
 
 class DemoTest < Minitest::Test
@@ -82,4 +83,21 @@ class DemoTest < Minitest::Test
     assert_equal 200,html.status,html.body
     assert_includes html.body,"SIN VALIDEZ FISCAL"
   end
+  def test_workspace_survives_restart_and_activity_renews_expiry
+    @server.close
+    Dir.mktmpdir("anaquel-persistence-test") do |root|
+      @server=DemoServer.new(limit:2,ttl:60,root:root)
+      now=Time.now
+      cookie,key=start
+      Time.stub(:now,now+40) { assert_equal 200,request("/api/v1/catalogo",cookie:cookie,key:key).status }
+      @server.close
+      Time.stub(:now,now+70) do
+        @server=DemoServer.new(limit:2,ttl:60,root:root)
+        assert_equal 200,request("/api/v1/catalogo",cookie:cookie,key:key).status
+      end
+      Time.stub(:now,now+131) { assert_equal 401,request("/api/v1/catalogo",cookie:cookie,key:key).status }
+      @server.close
+    end
+  end
+
 end

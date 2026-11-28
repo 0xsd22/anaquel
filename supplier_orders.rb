@@ -242,7 +242,7 @@ module SupplierOrders
 
   def authorize_supplier_order_return!(body)
     allow("gerencia","almacen")
-    raise Invalid,"Las entregas del archivo son de consulta." if body["origen"]=="historico"
+    raise Invalid,"Las entregas históricas son de consulta." if body["origen"]=="historico"
     id=description(body,"id")
     valid=db.rows(<<~SQL,id,location,id,location)
       SELECT id FROM purchase_orders WHERE id=? AND location=? UNION ALL

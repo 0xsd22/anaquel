@@ -82,7 +82,7 @@ window.salesDashboard=(()=>{
     }
     el("salesMetrics").replaceChildren(metric("Ventas netas",money(result.net),comparison),
       metric(source==="archivo"?"Ventas en positivo":"Ventas cobradas",money(result.plus),"Total antes de descontar los importes negativos."),
-      metric(source==="archivo"?"Importes en negativo":"Devoluciones",money(result.minus),"Importe que reduce las ventas netas."),
+      ...(source==="archivo"?[]:[metric("Devoluciones",money(result.minus),"Importe que reduce las ventas netas.")]),
       metric("Documentos",number.format(result.count),source==="archivo"?"Documentos comerciales del archivo.":"Ventas y devoluciones de Anaquel."));
   }
   function svg(name,attrs,text){
@@ -166,7 +166,7 @@ window.salesDashboard=(()=>{
   function showDay(day){
     selected=day;
     const r=view.result.rows.get(day);el("salesDayTitle").textContent=date(day);
-    el("salesDayScope").textContent=(source==="archivo"?"Archivo migrado":"Operaciones del piloto")+" · "+money(r?.net||0n)+" MXN netos";
+    el("salesDayScope").textContent=(source==="archivo"?"Archivo migrado":"Operación actual")+" · "+money(r?.net||0n)+" MXN netos";
     const content=el("salesDayContent");content.replaceChildren();
     for(const [heading,entries,first] of [["Ventas por tipo",r?.sales,"Tipo de documento"],["Cobros por medio",r?.pay,"Medio de pago"]]){
       content.append(node("h3",heading));
@@ -185,8 +185,8 @@ window.salesDashboard=(()=>{
     el("salesTo").value=end;el("salesFrom").value=source==="archivo" && start<info.inicio?info.inicio:start;
   }
   function selectSource(){
-    source=el("salesSource").value;
-    el("salesScope").textContent=source==="archivo"?"Historial de la tienda · Archivo migrado hasta el "+date(info.fin):"Ventas y devoluciones registradas en el piloto.";
+    source=info?"archivo":"piloto";
+    el("salesScope").textContent=source==="archivo"?"Historial de la tienda · Archivo migrado hasta el "+date(info.fin):"Ventas y devoluciones registradas en la tienda.";
     for(const id of ["salesFrom","salesTo"]){el(id).min=source==="archivo"?info.inicio:"";el(id).max=source==="archivo"?info.fin:today();}
     setRange(preset==="custom"?"30":preset);
   }
@@ -198,11 +198,11 @@ window.salesDashboard=(()=>{
     try{
       if(!from || !to || from>to || source==="archivo" && (from<info.inicio || to>info.fin) || source==="piloto" && to>today())throw Error("Revise las fechas del período.");
       const n=days(from,to),priorFrom=move(from,-n);
-      if(source==="piloto" && n>366)throw Error("Para las operaciones del piloto, consulte hasta 366 días a la vez.");
+      if(source==="piloto" && n>366)throw Error("Para las operaciones actuales, consulte hasta 366 días a la vez.");
       const result=await read(from,to,alive);
       if(!alive())return;
       view={from,to,result};page=0;el("salesRange").textContent=date(from)+" – "+date(to)+" · MXN";
-      el("salesCoverage").textContent=source==="archivo" && to===info.fin?"El "+date(to)+" es la última fecha con registros y puede ser una jornada parcial.":"";
+      el("salesCoverage").textContent=source==="archivo" && to===info.fin?"El "+date(to)+" es la última fecha con registros y puede ser un turno parcial.":"";
       el("salesData").hidden=false;
       kpis(result,null,from,to);graph();methods();daily();
       el("salesStatus").textContent=result.rows.size?"":"Sin actividad en el período seleccionado.";
@@ -219,8 +219,7 @@ window.salesDashboard=(()=>{
     try{
       if(actor.historia_migrada)info=await request("historia");
       if(task!==revision || !active())return;
-      el("salesSource").querySelector('[value=archivo]').disabled=!info;
-      el("salesSource").value=info?"archivo":"piloto";selectSource();await load();
+      selectSource();await load();
     }catch(e){if(task===revision && active()){el("salesStatus").textContent=e.message;el("salesRetry").hidden=false;}}
   }
   function clear(){
@@ -234,7 +233,6 @@ window.salesDashboard=(()=>{
       if(view && active() && !el("salesData").hidden && Math.abs(el("salesPlot").getBoundingClientRect().width-drawnWidth)>1)graph();
     }).observe(el("salesPlot"));
     for(const b of document.querySelectorAll("#salesDates [data-days]"))b.onclick=()=>{setRange(b.dataset.days);if(b.dataset.days!=="custom")load();};
-    el("salesSource").onchange=()=>{selectSource();load();};
     el("salesDates").onsubmit=e=>{e.preventDefault();load();};
     el("salesRetry").onclick=()=>source?load():open();
     el("salesPrev").onclick=()=>{page--;daily();};el("salesNext").onclick=()=>{page++;daily();};

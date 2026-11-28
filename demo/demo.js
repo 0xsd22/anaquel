@@ -36,7 +36,7 @@
       const small=document.createElement("span");small.textContent=description;
       button.append(strong,small);button.addEventListener("click",async()=>{button.disabled=true;try{await start(role);}catch(e){status.textContent=e.message;}finally{button.disabled=false;}});roles.append(button);
     }
-    const note=document.createElement("p");note.className="demo-note";note.textContent="Sin registro · Espacio temporal de 2 horas · Sin cobros ni envíos reales";
+    const note=document.createElement("p");note.className="demo-note";note.textContent="Sin registro · Sesión renovada con tu actividad · Sin cobros ni envíos reales";
     panel.append(eyebrow,heading,intro,roles,note,status);form.before(panel);form.hidden=true;
     const oldHeading=document.querySelector("#signin > h1");if(oldHeading)oldHeading.hidden=true;
   }

@@ -67,7 +67,7 @@ class App
     @cash_environment = ENV["ANAQUEL_MODO_CAJA"] == "operacion" ? "operacion" : "ensayo"
     @fiscal_audit=fiscal_audit
     @fiscal_objects=File.realpath(File.join(fiscal_archive,"objects")) if fiscal_archive
-    @web_sessions = WebSessions.new(actors)
+    @web_sessions = WebSessions.new(actors,target:target)
   end
   # WEBrick returns URI components as bytes. SQLite binds binary strings as BLOBs.
   def uri_text(value)

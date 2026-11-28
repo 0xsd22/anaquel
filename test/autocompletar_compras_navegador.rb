@@ -17,7 +17,7 @@ class PurchaseSuggestionsBrowser < MesaOperationCheck
     db.rows("INSERT INTO book_aliases(book,kind,value) VALUES(?,?,?)",ids[1],"interno","ESCANER-002")
     @web.viewport(390,844);@web.go(@origin+"/app/pedidos-proveedor")
     @web.until_js("acceso","return !document.querySelector('#signin').hidden");@web.type("#key",@manager+ENTER)
-    click_text(".sp-links","Nuevo borrador")
+    click_text(".sp-links","Nuevo pedido")
     @web.js(<<~'JS')
       const native=window.fetch.bind(window);window.fetch=(url,opts)=>{
         const u=new URL(url,location.origin);
