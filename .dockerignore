@@ -1,0 +1,8 @@
+.git
+.env*
+tmp
+vendor
+.bundle
+test
+*.sqlite*
+node_modules

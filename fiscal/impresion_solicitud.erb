@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-<%= STYLE_HASH %>'; base-uri 'none'; form-action 'none'">
+<title>Anaquel · Factura de ensayo</title><style><%= CSS %></style></head><body><main>
+<header class="mast"><strong class="brand">Anaquel</strong><strong class="flag">ENSAYO · SIN VALIDEZ FISCAL</strong></header>
+<h1>Factura de ingreso</h1><p id="estado-fiscal" data-estado="<%= h state %>"><%= h STATES.fetch(state) %></p>
+<p>CFDI <%= h root["Version"] %> · Tipo I · <%= root["Serie"] ? "Serie "+h(root["Serie"])+" · " : "" %>Folio <%= h root["Folio"] %></p>
+<p class="label">Folio fiscal (UUID)</p><p class="uuid"><%= h stamp["UUID"] %></p>
+<div class="grid parties"><section><h2>Emisor</h2><p class="party-name"><%= h issuer["Nombre"] %></p><p>RFC <%= h issuer["Rfc"] %></p>
+<p>Régimen fiscal <%= h issuer["RegimenFiscal"] %> · CP de expedición <%= h root["LugarExpedicion"] %></p></section>
+<section><h2>Receptor</h2><p class="party-name"><%= h recipient["Nombre"] %></p><p>RFC <%= h recipient["Rfc"] %></p>
+<p>Régimen fiscal <%= h recipient["RegimenFiscalReceptor"] %> · CP fiscal <%= h recipient["DomicilioFiscalReceptor"] %></p><p>Uso CFDI <%= h recipient["UsoCFDI"] %></p></section></div>
+<div class="details"><% {"FormaPago"=>"Forma de pago","MetodoPago"=>"Método de pago","CondicionesDePago"=>"Condiciones","Exportacion"=>"Exportación","TipoCambio"=>"Tipo de cambio","Confirmacion"=>"Confirmación"}.each do |k,label| %><% if root[k] %><span><%= label %> <b><%= h root[k] %></b></span><% end %><% end %></div>
+<section class="items"><h2>Conceptos</h2><table><thead><tr><th scope="col">Cantidad</th><th scope="col">Descripción</th><th scope="col" class="number">Valor unitario</th><th scope="col" class="number">Importe</th></tr></thead><tbody>
+<% concepts.each do |c| %><tr><td><%= h c["Cantidad"] %></td><td><%= h c["Descripcion"] %><div class="itemmeta">Producto <%= h c["ClaveProdServ"] %> · Unidad <%= h [c["ClaveUnidad"],c["Unidad"]].compact.join(" · ") %> · Objeto de impuesto <%= h c["ObjetoImp"] %></div>
+<% if c["NoIdentificacion"] %><div class="itemmeta">Identificación <%= h c["NoIdentificacion"] %></div><% end %>
+<% if c["Descuento"] %><div class="itemmeta">Descuento <%= h c["Descuento"] %></div><% end %>
+<% tax_rows(c).each do |t| %><p class="tax-line"><%= h tax_text(t) %></p><% end %></td><td class="number"><%= h c["ValorUnitario"] %></td><td class="number"><%= h c["Importe"] %></td></tr><% end %>
+</tbody></table></section><section class="totals"><div><% if tax_rows(root).any? %><h2>Impuestos del comprobante</h2><% tax_rows(root).each do |t| %><p class="tax-line"><%= h tax_text(t) %></p><% end %><% end %></div>
+<div class="amounts"><p><span>Subtotal</span><span><%= h root["SubTotal"] %></span></p><% if root["Descuento"] %><p><span>Descuento</span><span><%= h root["Descuento"] %></span></p><% end %>
+<% if (tax=root.at_xpath("./c:Impuestos",NS)) %><% {"TotalImpuestosTrasladados"=>"Impuestos trasladados","TotalImpuestosRetenidos"=>"Impuestos retenidos"}.each do |k,label| %><% if tax[k] %><p><span><%= label %></span><span><%= h tax[k] %></span></p><% end %><% end %><% end %>
+<p class="grand"><span>Total</span><span><%= h root["Total"] %> MXN</span></p></div></section>
+<section class="cert"><div class="validation"><%= qr_svg %><div class="serials"><h2>Certificación de ensayo</h2><p>Fecha de emisión <%= h root["Fecha"] %></p><p>Fecha de timbrado <%= h stamp["FechaTimbrado"] %></p>
+<p>RFC del PAC <%= h stamp["RfcProvCertif"] %> · Timbre <%= h stamp["Version"] %></p><p>Certificado del emisor <%= h root["NoCertificado"] %></p><p>Certificado del SAT <%= h stamp["NoCertificadoSAT"] %></p>
+<% if stamp["Leyenda"] %><p><%= h stamp["Leyenda"] %></p><% end %></div></div>
+<div class="crypto"><h3>Sello digital del CFDI</h3><p class="seal"><%= h root["Sello"] %></p><h3>Sello digital del SAT</h3><p class="seal"><%= h stamp["SelloSAT"] %></p><h3>Cadena original del complemento de certificación digital del SAT</h3><p class="seal"><%= h cadena %></p></div></section>
+<footer class="foot">Este documento es una representación impresa de un CFDI.</footer>
+</main></body></html>

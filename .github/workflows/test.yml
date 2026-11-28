@@ -1,0 +1,38 @@
+name: Verify Anaquel
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - name: Demo isolation and application workflows
+        run: |
+          bundle exec ruby test/demo.rb
+          bundle exec ruby test/commitments.rb
+          bundle exec ruby test/ventas_comparativo.rb
+          bundle exec ruby test/conteo_fisico.rb
+          bundle exec ruby test/precio_abierto.rb
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Build deployment image
+        run: docker build -t anaquel:test .
+      - name: Smoke test deployment image
+        run: |
+          docker run -d --name anaquel -p 9292:8080 anaquel:test
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:9292/health; then break; fi
+            sleep 2
+          done
+          curl --fail http://localhost:9292/health
+          curl --fail -X POST http://localhost:9292/demo/start -H 'Origin: http://localhost:9292' -H 'Content-Type: application/json' -d '{"role":"gerencia"}' -o /tmp/demo-session.json
+      - name: Stop demo
+        if: always()
+        run: docker rm -f anaquel || true

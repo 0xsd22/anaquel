@@ -1,0 +1,10 @@
+Anaquel is distributed as source-available software under LICENSE.
+The demo-specific files in demo/, demo entry point, branding and packaging
+are part of this distribution. Sample records are fictional.
+
+Bundled fonts retain their upstream license notices:
+- web/fonts/libre-baskerville-LICENSE.txt
+- web/fonts/montserrat-LICENSE.txt
+- web/fonts/source-code-pro-LICENSE.txt
+
+Ruby dependencies are distributed under their respective upstream licenses.

@@ -1,0 +1,21 @@
+@page{size:letter portrait;margin:12mm 15mm}*{box-sizing:border-box}
+body{margin:0;color:#182922;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.34}
+main{max-width:186mm;margin:auto}.mast,.lead,.totals{display:flex;justify-content:space-between;align-items:baseline;gap:8mm}
+.mast{padding-bottom:2mm;border-bottom:2pt solid #255545}.brand{font-family:Georgia,serif;font-size:22pt;letter-spacing:-1pt}.flag{border:1pt solid #255545;padding:1.4mm 3mm;font-size:9pt;font-weight:bold;letter-spacing:.4pt}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:23pt;line-height:1.1;margin:4mm 0 1mm}h2{font-size:10pt;text-transform:uppercase;letter-spacing:.55pt;color:#255545;margin:0 0 1.5mm}p{margin:1mm 0}.label{color:#4a5650;font-size:8.5pt}.lead{align-items:flex-end}.uuid{font-size:10pt;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.parties,.items,.cert{margin-top:4mm;padding-top:3mm;border-top:.65pt solid #879a8e}.party-name{font-weight:bold}.details{margin-top:3mm;display:flex;flex-wrap:wrap;gap:1mm 6mm;font-size:8.8pt}
+table{width:100%;border-collapse:collapse;margin:1mm 0 0;font-variant-numeric:tabular-nums}th{text-align:left;font-size:8pt;color:#40564a;border-bottom:.6pt solid #9baa9e}td,th{padding:1.5mm 1mm}td{vertical-align:top}.number{text-align:right;white-space:nowrap}.itemmeta{color:#47534d;font-size:8.4pt;margin-top:.5mm}.totals{border-top:.5pt solid #9baa9e;margin-top:1mm;padding-top:2mm;align-items:flex-start}.amounts{min-width:62mm}.amounts p{display:flex;justify-content:space-between;gap:4mm}.grand{border-top:1.1pt solid #255545;margin-top:1.5mm;padding-top:1.5mm;font-size:14pt;font-weight:bold}
+.validation{display:grid;grid-template-columns:40mm 1fr;gap:5mm;align-items:center}.qr{width:40mm;height:40mm;display:block}.serials p{margin:1mm 0}.crypto{margin-top:2mm}.crypto h3{font-size:8.3pt;margin:1.4mm 0 .3mm}.seal{font:7.1pt/1.18 Consolas,Menlo,monospace;overflow-wrap:anywhere;word-break:break-all;color:#17251e;margin:0}.foot{margin-top:2.8mm;padding-top:1.7mm;border-top:.65pt solid #879a8e;font-size:8.5pt}.mono{font-variant-numeric:tabular-nums}
+@media screen{body{background:#efefea;padding:20px}main{background:white;max-width:216mm;padding:12mm 15mm;box-shadow:0 1px 8px #0002}}@media print{main{max-width:none}tr,.cert{break-inside:avoid}}
+
+#estado-fiscal{font-weight:bold;border-left:3px solid currentColor;padding-left:2mm}.tax-line{font-size:8.4pt;margin-top:.6mm}.number{font-variant-numeric:tabular-nums}.itemmeta,.party-name,.uuid,.lead p{overflow-wrap:anywhere}thead{display:table-header-group}@media(max-width:620px){.grid,.validation{grid-template-columns:1fr}.lead,.totals{display:block}.number{white-space:normal}main{overflow-wrap:anywhere}}
+@media print {
+  body { line-height:1.2 }
+  h1 { margin:2mm 0 1mm }
+  .grid,.items,.cert { margin-top:2mm;padding-top:1.5mm }
+  .details,.crypto { margin-top:1mm }
+  td,th { padding:1mm }
+  .serials p,.amounts p { margin:.5mm 0 }
+  main>p,.parties p { margin:.25mm 0 }
+  .mast { padding-bottom:1mm }
+  .foot { margin-top:1mm;padding-top:1mm }
+}

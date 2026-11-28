@@ -1,0 +1,19 @@
+.historic-return {min-width:0;overflow-wrap:anywhere}
+.historic-return form,.historic-return nav {display:flex;flex-wrap:wrap;align-items:end;gap:.7rem;margin:.8rem 0}
+.historic-return label {display:grid;gap:.3rem;min-width:0}
+.historic-return input,.historic-return select,.historic-return textarea {max-width:100%;box-sizing:border-box}
+.historic-return textarea {min-height:3em}
+.historic-return table {width:100%;border-collapse:collapse;margin:.7rem 0}
+.historic-return th,.historic-return td {padding:.42rem;text-align:start;border-bottom:1px solid #d0d5ce}
+.historic-return td input {width:5.5em}
+.historic-return output {display:block;font-weight:600}
+.historic-return [role=status]:empty {display:none}
+@media(max-width:650px){
+ .historic-return table,.historic-return tbody,.historic-return tr {display:block}
+ .historic-return thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .historic-return tr {border-bottom:1px solid #adb5a9;padding:.55rem 0}
+ .historic-return td {display:grid;grid-template-columns:minmax(8em,43%) minmax(0,1fr);gap:.4rem;border:none;padding:.2rem}
+ .historic-return td:before {content:attr(data-label);font-weight:600}
+ .historic-return label {flex:1 1 11em}
+}
+#posTools #refundMenu[open]:has(#archiveRefundPanel:not([hidden])) {grid-column:1/-1}

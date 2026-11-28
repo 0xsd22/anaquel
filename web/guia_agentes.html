@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API y CLI para agentes · Anaquel</title>
+<link rel="stylesheet" href="/caja.css"><link rel="stylesheet" href="/guia.css"><script defer src="/guia_agentes.js"></script></head>
+<body class="guide agent-guide"><main>
+<a href="/app/inicio" class="guide-brand">Anaquel</a>
+<h1>Conectar un agente</h1>
+<nav aria-label="Guía de agentes"><a href="#conectar">Conexión</a><a href="#agente">Primer encargo</a><a href="#consultar">Consultas</a><a href="#escribir">Escrituras</a><a href="#api">API</a></nav>
+<section id="conectar"><h2>Descargar y conectar la CLI</h2>
+<p><a class="guide-download" href="/descargas/anaquel" download="anaquel">Descargar CLI</a></p>
+<p>Descárguela en el equipo o servidor donde corre el agente. Use la dirección HTTPS de la misma instalación de Anaquel donde generó la clave. Si abrió esta guía en una dirección local, abra la guía de su instalación HTTPS desde el equipo del agente.</p>
+<p>En <strong>Mi cuenta → Claves de API</strong>, genere una clave <strong>Solo lectura</strong> o <strong>Lectura y escritura</strong> y guárdela en el gestor de secretos del agente. La CLI requiere Ruby con su biblioteca estándar.</p>
+<h3>macOS y Linux</h3>
+<pre><code>ruby --version
+curl -fsSL '<span data-cli-url>/descargas/anaquel</span>' -o anaquel
+ruby ./anaquel --version
+export ANAQUEL_API_URL='<span data-api-base>/api/v1</span>'
+read -rs ANAQUEL_API_KEY &amp;&amp; export ANAQUEL_API_KEY
+ruby ./anaquel whoami</code></pre>
+<p>En una terminal Bash o Zsh, pegue la clave cuando <code>read</code> espere y pulse Intro. Si el agente corre sin terminal, configure <code>ANAQUEL_API_KEY</code> como secreto de su entorno y ejecute <code>whoami</code> donde corre el agente.</p>
+<details><summary>Windows PowerShell</summary>
+<pre><code>ruby --version
+Invoke-WebRequest -Uri '<span data-cli-url>/descargas/anaquel</span>' -OutFile anaquel
+ruby ./anaquel --version
+$env:ANAQUEL_API_URL = '<span data-api-base>/api/v1</span>'
+$env:ANAQUEL_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'Clave de agente' -AsSecureString)).Password
+ruby ./anaquel whoami</code></pre></details>
+</section>
+<section id="agente"><h2>Dar un primer encargo</h2>
+<p>Configure <code>ANAQUEL_API_KEY</code> como secreto en el entorno del agente y entréguele la CLI. Puede copiar este encargo de consulta.</p>
+<pre><code id="agent-brief">Descarga la CLI de Anaquel desde <span data-cli-url>/descargas/anaquel</span> y ejecútala con Ruby. Usa ANAQUEL_API_URL=<span data-api-base>/api/v1</span> y el secreto ANAQUEL_API_KEY de tu entorno. Empieza con find seguido del tema de la pregunta. Usa los filtros de la ruta elegida y consulta en paralelo las lecturas independientes con batch. Si necesitas el contrato completo del puesto, usa discover --mine. Usa la zona horaria y las fechas de la tienda. Si faltan datos del período, indícalo. Solo consulta los datos.</code></pre>
+<button id="copy-brief" type="button">Copiar encargo</button><span id="brief-status" role="status"></span></section>
+<section id="consultar"><h2>Buscar y consultar</h2>
+<p>Use <code>find</code> para ubicar rutas por tema con la clave actual. La respuesta incluye los filtros, la fecha local y el período histórico disponible para la cuenta. Si <code>cobertura_historica.partidas_por_titulo</code> es verdadero, la cuenta puede consultar ventas históricas por artículo.</p>
+<pre><code>ruby ./anaquel find "best selling book yesterday" --param limit=4
+ruby ./anaquel find "existencias y pedidos a proveedores" --param limit=6
+ruby ./anaquel find "borrador de compras" --param metodo=POST</code></pre>
+<p>Para el libro más vendido en una fecha, use <code>/informes/ventas/articulos/ranking</code> con <code>area=libreria</code>, <code>dimension=titulo</code> y <code>metrica=unidades</code>. La misma respuesta contiene el ranking y la cobertura. Sustituya las fechas de este ejemplo por las de la pregunta. Si el usuario también pide el inventario actual, <code>batch</code> envía las dos lecturas en paralelo.</p>
+<pre><code>ruby ./anaquel batch --file consultas.json</code></pre>
+<pre><code>[
+  {"ruta":"/inventario/resumen"},
+  {"ruta":"/informes/ventas/articulos/ranking","parametros":{"fuente":"historico","area":"libreria","dimension":"titulo","metrica":"unidades","limit":1,"desde":"2026-11-26","hasta":"2026-11-26"}}
+]</code></pre>
+<p>Use <code>fuente=actual</code> para los tickets registrados en Anaquel y <code>fuente=historico</code> para el archivo migrado. Un ranking vacío con cobertura <code>completa</code> significa que esa selección carece de partidas. Con cobertura <code>parcial</code> o <code>sin_datos</code>, informe qué fechas abarca el resultado usando <code>desde_cubierto</code>, <code>hasta_cubierto</code> y <code>dias_parciales</code>. El lote admite hasta ocho consultas GET y devuelve una línea JSON por cada una, en el mismo orden. Las consultas exitosas aparecen aunque otra falle.</p>
+<pre><code>ruby ./anaquel search "Pedro Páramo"
+ruby ./anaquel product 394288
+ruby ./anaquel get /panel/apartados --param articulo=394288 --param estado=vigentes
+ruby ./anaquel discover --mine
+ruby ./anaquel discover /reposicion --schemas
+ruby ./anaquel get /reposicion --param "area=libreria"
+ruby ./anaquel list /caja/comprobantes --param dia=2026-11-27 --param ordenar=total_centavos --param direccion=desc --all
+ruby ./anaquel list /catalogo --param "editorial=Penguin" --all
+ruby ./anaquel get /inventario/propiedad --param modalidad=consignacion --param articulo=389902
+ruby ./anaquel get /informes/margen/resumen --param base=acuerdos --param desde=2026-11-01 --param hasta=2026-11-27
+ruby ./anaquel list /proveedores/pedidos --param origen=historico --param modalidad_partida=en_firme --param cotejo=diferencias --all
+ruby ./anaquel get /facturacion/global/mes --param mes=2026-11
+ruby ./anaquel list /facturacion/global/diario --param dia=2026-11-27 --param grupo=revisar --all</code></pre>
+<p><code>discover</code> consulta el contrato de esta instalación. Con <code>--mine</code> muestra las operaciones del rol y alcance de la clave. El documento y su estado también pueden limitar el acceso. Use <code>--schemas</code> con una ruta para obtener sus definiciones y campos. <code>list --all</code> recorre las páginas e imprime una línea JSON por página. Las demás consultas imprimen un valor JSON.</p>
+<h3>Comprobar una tarjeta para facturar</h3>
+<p>Con una clave de contabilidad o gerencia, abra la solicitud. Si <code>comprobacion_tarjeta</code> tiene el tipo pendiente, coteje el cargo en centavos y el folio con el voucher. Use el tipo que aparece en ese comprobante.</p>
+<pre><code>ruby ./anaquel get /facturacion/solicitudes/FOLIO_DE_SOLICITUD
+ruby ./anaquel write /facturacion/solicitudes/comprobar-tarjeta --file voucher.json --key IDENTIFICADOR_DE_OPERACION</code></pre>
+<p>El archivo contiene <code>{"folio":"FOLIO_DE_SOLICITUD","tarjeta_tipo":"debito","referencia_terminal":"0007-ENS"}</code>. La escritura requiere alcance <code>lectura_escritura</code>. Consulte el detalle para verificar el tipo, el folio, el operador y la hora.</p>
+<h3>Descargar facturas, acuses y notas de crédito</h3>
+<p>Con una clave de lectura de gerencia o contabilidad, busque por UUID fiscal o ticket y tome el campo <code>folio</code> de la solicitud. Para una nota de crédito timbrada, use el campo <code>devolucion</code> de la lista de notas. Cada descarga crea un archivo privado nuevo e imprime su SHA-256 y tamaño en bytes.</p>
+<pre><code>ruby ./anaquel list /facturacion/solicitudes --param q=UUID_O_TICKET
+ruby ./anaquel invoice-download FOLIO_DE_SOLICITUD xml --output factura.xml
+ruby ./anaquel invoice-download FOLIO_DE_SOLICITUD acuse --output acuse.xml
+ruby ./anaquel list /facturacion/notas-credito --param estado=finalizadas
+ruby ./anaquel invoice-download FOLIO_DE_DEVOLUCION nota --output nota.xml</code></pre>
+</section>
+<section id="cotejar-turno"><h2>Cotejar un turno cerrado</h2>
+<p>Use una clave de consulta de gerencia o contabilidad. Copie el folio del turno desde <strong>Informes → Arqueo de caja</strong>. Prepare el archivo UTF-8 con las columnas <code>folio,tipo,importe</code>. Conserve el folio exacto de cada voucher e indique <code>cobro</code> o <code>devolucion</code> y el importe positivo en pesos.</p>
+<pre><code>ruby ./anaquel reconcile-terminal TURNO --file vouchers.csv</code></pre>
+<p>La CLI lee el archivo en este equipo y consulta el diario completo del turno con GET. En el JSON, <code>control.estado</code> puede ser <code>cuadrado</code>, <code>sin_corte</code> si falta el importe de cierre, o <code>con_diferencias</code> si algún comprobante o importe requiere revisión. Una consulta exitosa puede devolver diferencias. Los importes de salida están en centavos. <code>control.caja.diferencia</code> resta el efectivo esperado al contado. <code>control.tarjeta</code> compara los vouchers, el diario y el total reportado. Un total reportado ausente figura como <code>null</code>. Dentro de <code>filas</code>, las partidas identifican cada línea de archivo o documento de Anaquel, con importe negativo para las devoluciones.</p></section>
+<section id="tickets-anteriores"><h2>Revisar un ticket anterior</h2>
+<p>Con un turno propio abierto, caja puede buscar por la fecha y el folio impresos. Elija el albarán de la respuesta para consultar sus partidas y cobros originales. Los importes del archivo conservan decimales en unidades de origen. Gerencia y contabilidad pueden consultar las solicitudes pendientes de la tienda.</p>
+<pre><code>ruby ./anaquel get /devoluciones/historicas/tickets --param dia=2026-10-27 --param folio=98929
+ruby ./anaquel get /devoluciones/historicas/ticket --param dia=2026-10-27 --param folio=98929 --param albaran=103161
+ruby ./anaquel list /devoluciones/historicas/solicitudes --param estado=pendiente --all</code></pre></section>
+<section id="escribir"><h2>Guardar un borrador de compra</h2>
+<p>Almacén o gerencia pueden consultar reposición, elegir un artículo y crear un borrador para revisión. Tome el identificador y la cantidad sugerida de la consulta. La opción <code>--from-reorder</code> guarda la demanda, las existencias, los apartados y las unidades ya pedidas que justifican la compra. Use un identificador de operación propio para cada borrador.</p>
+<pre><code>ruby ./anaquel purchase-draft --from-reorder --line 395134=2 --key pedido-anaquel-ejemplo-001</code></pre>
+<p>Si cambia la sugerencia, la CLI devuelve HTTP 409 con <code>reposicion_actualizada</code>. Revise el nuevo cálculo antes de guardar. El personal puede abrir el borrador en <strong>Pedidos y entregas → Borradores de pedido</strong>.</p>
+<p>Para escribir desde otra herramienta, guarde el cuerpo JSON en un archivo y use la ruta de la operación. Este ejemplo es una segunda forma de enviar el mismo borrador.</p>
+<pre><code># borrador.json
+{"lines":[{"book":"395134","quantity":2,"sugerida":2}],"origen":"reposicion"}</code></pre>
+<pre><code>ruby ./anaquel write /compras/borradores --file borrador.json --key pedido-anaquel-ejemplo-001</code></pre>
+<p>Si se corta la conexión, use la misma clave de API, el mismo identificador de operación y el mismo contenido para recuperar el resultado. La clave de reintento admite entre 12 y 100 letras, números, guiones o guiones bajos. Conserve el identificador y el cuerpo en el registro de su agente. El folio de respuesta identifica el documento en Anaquel.</p>
+</section>
+<section id="conteo"><h2>Contar un estante</h2>
+<p>Al iniciar el conteo de cada edición, consulte el saldo con una clave de almacén o gerencia.</p>
+<pre><code>ruby ./anaquel get /catalogo/producto --param "id=395134" --param "conteo=1"</code></pre>
+<p>Para guardar, use <code>write /inventario/documentos</code> con <code>kind=conteo</code>, una referencia y un motivo. En cada partida de <code>lines</code>, envíe el identificador en <code>book</code>, el saldo leído en <code>expected</code>, la <code>revision_movimientos</code> de esa misma lectura y las unidades contadas en <code>quantity</code>.</p>
+<p>Si la CLI termina con código 6 y devuelve <code>conteo_modificado</code>, el documento sigue pendiente. Pida al personal que vuelva a contar las ediciones de <code>cambios</code> con una lectura actualizada. Conserve las demás partidas y envíe el conteo revisado con una nueva clave de operación. Si perdió la respuesta, repita primero el envío original con la misma clave y el mismo contenido.</p>
+</section>
+<section id="recepciones"><h2>Revisar una entrega de proveedor</h2>
+<p>Una clave de almacén o gerencia con escritura puede cargar el PDF o Excel del proveedor y preparar las partidas para revisión.</p>
+<pre><code>ruby ./anaquel receipt-preview "remision.pdf"</code></pre>
+<p>Guarde el <code>id</code>. Si se interrumpe la carga, repita con el mismo archivo para recuperar su borrador o comprobante. La existencia se actualiza al confirmar la recepción. Puede consultar el folio antes de revisar las partidas.</p>
+<pre><code>ruby ./anaquel get /inventario/recepciones/referencia --param "proveedor=Editorial de ejemplo" --param "referencia=REM-001"</code></pre>
+<p>Si <code>recepcion_existente</code> contiene un documento, compare el folio y las unidades. Use <code>importacion</code> para consultar <code>/inventario/importaciones/{id}</code> o <code>pedido</code> para consultar <code>/proveedores/pedidos/{id}</code>. Si otra persona registra la entrega durante la revisión, la confirmación devuelve HTTP 409 con <code>REFERENCIA_RECEPCION_DUPLICADA</code> y el mismo detalle.</p>
+<h3>Devolver un producto de una remisión específica</h3>
+<p>Tome el identificador del pedido o de la importación y el <code>documento</code> del comprobante de recepción. Consulte sus productos y las unidades que siguen disponibles.</p>
+<pre><code>ruby ./anaquel list /proveedores/pedidos/ID_DEL_PEDIDO/recepciones/FOLIO_DE_RECEPCION --all</code></pre>
+<p>Para cotejar una devolución anterior, liste sus folios. En envíos que reúnen varias remisiones, <code>unidades</code> indica cuántas salieron de la elegida.</p>
+<pre><code>ruby ./anaquel list /proveedores/pedidos/ID_DEL_PEDIDO/recepciones/FOLIO_DE_RECEPCION/devoluciones --all</code></pre>
+<p>Envíe <code>recepcion_origen</code> con ese folio al registrar la devolución. Si un título llegó en firme y en consignación, o en lotes con distintas tarifas, incluya la <code>linea_origen</code> elegida por almacén en cada partida. Indique el número de ejemplares que el personal va a devolver. Al reintentar el envío utilice la misma clave y el mismo archivo.</p>
+<pre><code>{
+  "id": "ID_DEL_PEDIDO",
+  "recepcion_origen": "FOLIO_DE_RECEPCION",
+  "referencia": "DEV-EJEMPLO-01",
+  "motivo": "Devolución acordada con el proveedor",
+  "partidas": [{"articulo": "ID_DEL_ARTICULO", "cantidad": 1, "linea_origen": 3}]
+}</code></pre>
+<pre><code>ruby ./anaquel write /proveedores/pedidos/devolver --file devolucion.json --key devolucion-ejemplo-001</code></pre>
+</section>
+<section id="api"><h2>Integrar la API directamente</h2>
+<h3>Consultar y corregir el costo de un artículo</h3>
+<pre><code>ruby ./anaquel get /catalogo/costo --param articulo=ID_DEL_ARTICULO</code></pre>
+<p>Gerencia y contabilidad pueden consultar el costo en centavos MXN, la revisión y el historial. Para leer la página anterior, añada <code>--param antes_de=N</code> con el valor de <code>siguiente</code>. Para registrar una corrección documentada, tome <code>revision</code> y <code>anterior</code> de la revisión y el costo devueltos, indique el nuevo <code>costo</code> y la <code>referencia</code> del soporte. El valor cero indica un costo conocido de $0.00. Use <code>null</code> si retira un costo sin soporte.</p>
+<p>Ejemplo de <code>correccion.json</code> para un artículo de prueba que pasa de $120.00 a $125.50 en su primera revisión.</p>
+<pre><code>{"articulo":"ARTICULO_DE_PRUEBA","revision":0,"anterior":12000,"costo":12550,"referencia":"Remisión de prueba 12, renglón 3"}</code></pre>
+<pre><code>ruby ./anaquel write /catalogo/costo --file correccion.json --key IDENTIFICADOR_DE_OPERACION</code></pre>
+<p>La clave debe tener alcance de lectura y escritura. Si recibe <code>costo_modificado</code>, consulte la ficha y revise el nuevo importe con la persona responsable antes de enviar otra corrección.</p>
+<p>La URL base de esta instalación es <code data-api-base>http://127.0.0.1:9292/api/v1</code>. Envíe la clave en el encabezado <code>Authorization: Bearer</code>. El contrato OpenAPI 3.1 se obtiene con las mismas credenciales.</p>
+<pre><code>curl -fsS -H "Authorization: Bearer $ANAQUEL_API_KEY" "$ANAQUEL_API_URL/sesion"
+curl -fsS -H "Authorization: Bearer $ANAQUEL_API_KEY" "$ANAQUEL_API_URL/openapi.json" -o anaquel-openapi.json</code></pre>
+<p>Una escritura de negocio usa <code>Content-Type: application/json</code> e <code>Idempotency-Key</code>. El contrato indica los campos requeridos. Los importes nativos expresados en centavos se envían como enteros.</p>
+<h3>Errores que puede resolver el agente</h3>
+<dl><dt>401 · Credencial inválida</dt><dd>Compruebe la URL y la clave. Si fue revocada o cambió la identidad de su titular, genere una nueva en Mi cuenta.</dd>
+<dt>403 · Permiso insuficiente</dt><dd>Consulte <code>whoami</code> y los permisos de la ruta. La clave hereda los permisos de su titular. Si cambia de puesto, puede revocarla y generar otra. Las claves de agentes se administran desde una cuenta de personal.</dd>
+<dt>409 · Conflicto</dt><dd>Lea el mensaje. Si cambió el inventario o el turno, consulte el estado antes de decidir qué registrar. Un identificador ya usado con otro cuerpo requiere revisar la operación original.</dd>
+<dt>503 · Servicio temporalmente no disponible</dt><dd>Reintente con el mismo identificador y el mismo cuerpo en las operaciones que admiten reintentos.</dd></dl>
+<p>La CLI devuelve 0 en caso de éxito, 2 por argumentos o configuración, 3 por acceso, 4 por otros errores del cliente, 5 por conexión, servidor o respuesta inválida y 6 por conflicto. Los errores se escriben en la salida de diagnóstico.</p>
+</section>
+<section><h2>Revocar o sustituir una clave</h2><p>En <strong>Mi cuenta → Claves de API</strong>, seleccione la integración y pulse <strong>Revocar</strong>. Para rotarla, cree otra, resuelva cualquier escritura pendiente con la clave anterior, actualice el secreto del agente, compruebe su conexión con <code>whoami</code> y revoque la anterior.</p></section>
+</main></body></html>

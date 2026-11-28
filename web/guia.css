@@ -1,0 +1,30 @@
+.guide { background:var(--cream); color:var(--ink) }
+.guide main { max-width:48rem; margin:1.75rem auto; padding:1.75rem 2.25rem; background:var(--paper) }
+.guide-brand { margin:0; font:600 1.3rem var(--heading); color:var(--brand) }
+.guide h1 { margin:.3rem 0 .7rem }
+.guide h2 { font-size:1.2rem; margin:1.2rem 0 .35rem }
+.guide p,.guide dd,.guide li { line-height:1.55 }
+.guide section p,.guide ol,.guide dl { margin:0 }
+.guide ol { padding-left:1.4rem }
+.guide li+li,.guide dd+dt { margin-top:.4rem }
+.guide dt { font-weight:bold }
+.guide dd { margin:0 }
+@media (max-width:600px) { .guide main { margin:0; padding:1.25rem } }
+@media print {
+  @page { size:letter; margin:15mm 17mm }
+  .guide,.guide main { background:white; color:black; max-width:none; padding:0; margin:0; }
+  .guide { font-size:11pt }
+  .guide h1 { font-size:23pt }
+  .guide h2 { font-size:14pt }
+  .guide section { break-inside:avoid }
+  .guide:not(.agent-guide) h2 { margin:8pt 0 2pt }
+  .guide:not(.agent-guide) :is(p,dd,li) { line-height:1.3 }
+  .guide:not(.agent-guide) :is(li+li,dd+dt) { margin-top:3pt }
+}
+.agent-guide main{max-width:54rem}.agent-guide nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin:1rem 0}
+.agent-guide section{margin:1.8rem 0}.agent-guide section p{margin:.6rem 0}
+.agent-guide pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.85rem 1rem;background:#f2f3ef;border-left:3px solid var(--brand);border-radius:.3rem;font-size:.9rem}
+.agent-guide code{font-family:"Source Code Pro",monospace;overflow-wrap:anywhere}
+.agent-guide summary{cursor:pointer;font-weight:600}.agent-guide a{color:var(--brand)}
+.agent-guide a.guide-download{display:inline-block;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:.4rem;font-weight:600;text-decoration:none}
+.agent-guide a.guide-download:hover{text-decoration:underline;text-underline-offset:.2em}

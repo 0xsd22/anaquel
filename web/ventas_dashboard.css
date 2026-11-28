@@ -1,0 +1,56 @@
+#salesDashboard{font-family:var(--heading,Arial,sans-serif);color:var(--ink,#23372d);max-width:100%;min-width:0}
+#salesDashboard h1,#salesDashboard h2,#salesDashboard p,#salesDashboard dl,#salesDashboard dd{margin:0}
+.sales-heading,.sales-filters,.sales-list-head,.sales-paging{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sales-heading h1{font-size:clamp(1.9rem,3vw,2.65rem);letter-spacing:-.05em;line-height:1.15}
+#salesScope,.sales-card>p,#salesRange,#salesDailyCount{font-size:.85rem;color:var(--muted,#59665f)}
+#salesScope{padding-top:.35rem}
+.sales-source,#salesCustom label{display:grid;gap:.2rem;font:600 .78rem var(--heading,Arial);color:var(--muted,#59665f)}
+#salesDashboard select,#salesDashboard input,#salesDashboard button{font:600 .86rem var(--heading,Arial);min-height:2.6rem}
+#salesDashboard select,#salesDashboard input{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:.4rem;padding:.4rem .65rem;margin:0}
+.sales-filters{justify-content:flex-start;margin:1.35rem 0 1rem}
+.sales-periods{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:.55rem;background:#fff;padding:.18rem;gap:.1rem}
+.sales-periods button{background:transparent;color:var(--ink);border:0;border-radius:.35rem;padding:.35rem .72rem}
+.sales-periods [aria-pressed=true]{background:var(--green,#20432e);color:white}
+#salesCustom{display:flex;gap:.5rem;align-items:end;flex-wrap:wrap}
+#salesDashboard #salesMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:1rem 0 1.25rem}
+#salesMetrics>div,.sales-card{border:1px solid var(--line,#d4dad3);border-radius:.7rem;background:#fff;padding:clamp(.85rem,1.45vw,1.35rem);min-width:0}
+#salesMetrics>div:first-child{background:#e7f0e9;border-color:#b3c8b6;border-top:3px solid var(--green,#20432e)}
+#salesMetrics dt{font-size:.84rem;font-weight:600;color:var(--muted)}
+#salesMetrics dd{font-variant-numeric:tabular-nums;font-size:clamp(1.1rem,1.7vw,1.8rem);font-weight:700;letter-spacing:-.045em;overflow-wrap:anywhere;padding:.37rem 0 .2rem}
+#salesMetrics small{display:block;font-size:.71rem;line-height:1.45;color:var(--muted)}
+.sales-panels{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(15rem,1fr);gap:.8rem}
+.sales-card h2{font-size:1.03rem;letter-spacing:-.02em}
+.sales-card>p{margin:.25rem 0 .8rem !important}
+#salesPlot svg{display:block;width:100%;height:auto;overflow:visible}
+#salesPlot text{fill:var(--muted);font:12px var(--heading,Arial)}
+#salesPlot .sales-grid{stroke:#dde3dc;stroke-width:1}
+#salesPlot .sales-zero{stroke:#8d9a93;stroke-dasharray:4 3}
+#salesPlot .sales-line{fill:none;stroke:var(--green,#20432e);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
+#salesMethods{display:grid;gap:.85rem;margin-top:1.15rem}
+.sales-method{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .6rem;align-items:baseline}
+.sales-method span,.sales-method strong{font-size:.84rem;overflow-wrap:anywhere}
+.sales-method strong{font-variant-numeric:tabular-nums}
+.sales-method .sales-bar{grid-column:1/-1;height:5px;background:#e8ede8;border-radius:4px;overflow:hidden}
+.sales-bar{width:100%;appearance:none;border:0;color:var(--green,#20432e)}
+.sales-bar::-webkit-progress-bar{background:#e8ede8;border-radius:4px}
+.sales-bar::-webkit-progress-value{background:var(--bar,var(--green,#20432e));border-radius:4px}
+.sales-bar::-moz-progress-bar{background:var(--bar,var(--green,#20432e))}
+.sales-method[data-tone="1"]{--bar:#526d80}.sales-method[data-tone="2"]{--bar:#91804c}.sales-method[data-tone="3"]{--bar:#8d695b}.sales-method[data-tone="4"]{--bar:#718560}
+#salesMethods details .sales-method{margin:.7rem 0}
+.sales-daily{margin-top:.8rem}
+.sales-list-head{margin-bottom:.7rem}
+#salesCoverage{font-size:.8rem;color:var(--muted)}
+#salesCoverage:empty{display:none}
+#salesDashboard #salesDays .source-link{background:transparent;border:0;color:var(--green);border-radius:0;text-decoration:underline;text-underline-offset:3px;text-align:left;padding:.25rem .1rem;min-height:2.4rem}
+#salesDays table{width:100%}
+#salesDays th,#salesDays td{white-space:nowrap}
+#salesDays td:not(:first-child),#salesDays th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.sales-paging{justify-content:flex-end;margin-top:.7rem}
+#salesStatus:empty{display:none}
+@media(max-width:860px){#salesDashboard #salesMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sales-panels{grid-template-columns:1fr}}
+@media(max-width:480px){.sales-source{width:100%}.sales-periods button{padding:.3rem .48rem}#salesCustom input{max-width:9rem}.sales-heading{align-items:flex-start}}
+#salesDayDialog{width:min(44rem,calc(100% - 1.4rem));max-height:84vh;border:1px solid var(--line);border-radius:.65rem;padding:1.3rem;background:white;color:var(--ink)}
+#salesDayDialog::backdrop{background:rgba(15,30,24,.5)}
+#salesDayContent h3{font-size:.92rem;margin:1rem 0 .4rem}
+#salesDayContent td,#salesDayContent th{vertical-align:top}
+#salesDayOpen{margin-top:1rem}

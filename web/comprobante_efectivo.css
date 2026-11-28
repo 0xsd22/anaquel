@@ -1,0 +1,14 @@
+#cashEntrySlip{min-width:0;margin:.8rem 0;padding:.8rem 1rem;background:white;border:1px solid var(--line,#c8d0c9);border-radius:.7rem;overflow-wrap:anywhere}
+#cashEntrySlip h2{margin:0 0 .3rem;font-size:1.05rem}
+#cashEntryMeta{margin:.2rem 0 .6rem;font-size:.88rem}
+.cash-entry-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+#cashEntryDetails{margin-top:.55rem}#cashEntryDetails summary{cursor:pointer}
+#cashEntryPaper{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 0;font:1rem/1.4 monospace}
+[data-register-slip-paper]{display:none}
+@page anaquel-efectivo{margin:3mm}
+@media print{
+  body:has(>[data-register-slip-paper]){display:block!important;margin:0!important;padding:0!important;background:white!important}
+  body:has(>[data-register-slip-paper])>:not([data-register-slip-paper]),body:has(>[data-register-slip-paper]) dialog[open],body:has(>[data-register-slip-paper]) dialog::backdrop{display:none!important}
+  body>[data-register-slip-paper]{display:block!important;page:anaquel-efectivo;box-sizing:border-box;width:72mm;max-width:100%;margin:0;padding:0;background:white;color:black}
+  [data-register-slip-paper] pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:10pt/1.35 monospace;color:black}
+}

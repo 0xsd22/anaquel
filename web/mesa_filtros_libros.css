@@ -1,0 +1,18 @@
+.book-filters{min-width:0;font-family:var(--heading,Montserrat,Arial,sans-serif)}
+.book-filters [hidden]{display:none!important}
+.book-filters>details{border:1px solid var(--line,#d4ded9);border-radius:8px;background:#f8faf8;padding:0 .78rem}
+.book-filters>details>summary{cursor:pointer;font-size:.84rem;font-weight:650;color:#284e3b;padding:.58rem 0}
+.bf-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:.55rem .75rem;padding:.12rem 0 .75rem}
+.bf-field{position:relative;min-width:0}
+.bf-field>label{display:block;margin:0 0 .24rem;color:var(--muted,#52605c);font-size:.76rem;font-weight:650}
+.bf-field>input,.bf-field>select{box-sizing:border-box;width:100%;min-width:0;min-height:42px;border:1px solid #adbfba;border-radius:6px;background:#fff;color:#233c31;padding:.45rem .6rem;font:500 .86rem var(--heading,Montserrat,Arial,sans-serif)}
+.bf-options{position:absolute;z-index:8;left:0;top:100%;min-width:100%;max-width:min(27rem,85vw);width:max-content;max-height:16rem;overflow:auto;list-style:none;margin:1px 0 0;padding:.22rem;background:#fff;border:1px solid #9dad9e;border-radius:6px;box-shadow:0 4px 12px #25443320}
+.bf-options li{cursor:pointer;color:#233c31;padding:.42rem .55rem;font-size:.85rem;overflow-wrap:anywhere}.bf-options li[aria-selected=true],.bf-options li:hover{background:#e9f1eb}
+.bf-msg{font-size:.75rem;color:#52605c;padding:.25rem 0}
+.bf-chips{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .4rem;margin:.5rem 0 0}
+.book-filters .bf-chip,.book-filters .bf-clear{margin:0;padding:.24rem .52rem;min-height:32px;cursor:pointer;border:1px solid #c5d6cb;border-radius:6px;background:#eaf2eb;color:#254936;font:600 .75rem var(--heading,Montserrat,Arial,sans-serif);overflow-wrap:anywhere;text-align:left}
+.bf-chip span{font-size:1rem;vertical-align:middle}.book-filters .bf-clear{padding:.25rem .3rem;background:transparent;border:0;text-decoration:underline}
+@media(max-width:650px){.bf-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.bf-options{width:100%;max-width:100%}}
+@media(max-width:380px){.bf-inputs{grid-template-columns:1fr}}
+
+.bf-field>input:disabled{color:#657069;background:#eef1ef}

@@ -1,0 +1,72 @@
+#stock{--inv-text:var(--ink,#25344a);--inv-rule:#d8dfdf;--inv-tint:#edf4f2;--inv-positive:#207163;--inv-zero:#abb8c5;--inv-negative:#bf6544;color:var(--inv-text);font-family:var(--heading,Arial,sans-serif);background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+#stock .inventory-heading,#stock .inventory-list-heading{display:flex;align-items:baseline;gap:.8rem;justify-content:space-between;flex-wrap:wrap}
+#inventoryTitle{font-size:clamp(1.6rem,3vw,2.15rem)}
+#inventoryLocation,#inventoryPageLabel,#stock small,#invRestockWorkspace p{color:var(--muted,#506174);font-size:.83rem}
+#stock .inventory-modes{display:flex;gap:1.4rem;margin:1rem 0 1.25rem;border-bottom:1px solid var(--inv-rule)}
+#stock .inventory-modes button{border:0;border-radius:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:600 .92rem var(--heading);padding:.45rem .05rem}
+#stock .inventory-modes button[aria-pressed=true]{color:var(--inv-positive);border-color:var(--inv-positive)}
+#stock .inventory-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+#stock .inventory-metric,#stock .inventory-last{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.25rem;border:1px solid var(--inv-rule);border-radius:.65rem;background:white;color:var(--inv-text);padding:1rem;text-align:left;font:500 .88rem var(--heading)}
+#stock .inventory-metric strong,#stock .inventory-last strong{font:650 clamp(1.65rem,3vw,2.35rem)/1.2 var(--heading);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#stock small b{font-size:1rem}
+#stock .inventory-insights{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.75rem;margin-top:.75rem}
+#stock .inventory-distribution{background:white;padding:1rem;border:1px solid var(--inv-rule);border-radius:.65rem}
+#stock h3{margin:0;font:650 1.06rem var(--heading);letter-spacing:-.02em}
+#stock .inventory-last{background:var(--inv-tint);border-color:#c6dcd7}
+#stock .inventory-bar{margin:.75rem 0 .35rem;height:.85rem;border-radius:2rem;overflow:hidden;background:#e6e9eb}
+#stock .inventory-bar svg{width:100%;height:100%;display:block}
+#invPositiveBar{fill:var(--inv-positive)}#invZeroBar{fill:var(--inv-zero)}#invNegativeBar{fill:var(--inv-negative)}
+#stock .inventory-legend{display:flex;gap:.25rem .85rem;flex-wrap:wrap}
+#stock .inventory-legend button{display:inline-flex;align-items:center;gap:.3rem;min-height:2.7rem;border:0;border-radius:.25rem;padding:.1rem .15rem;background:none;color:var(--inv-text);font:500 .8rem var(--heading)}
+#stock .inventory-legend i{width:.55rem;height:.55rem;background:var(--inv-positive);border-radius:50%}
+#stock .inventory-legend [data-stock-filter=cero] i{background:var(--inv-zero)}
+#stock .inventory-legend [data-stock-filter=negativo] i{background:var(--inv-negative)}
+#stock [data-stock-filter][aria-pressed=true]{outline:2px solid var(--inv-positive);outline-offset:1px}
+#stock .inventory-list-heading{margin:1.35rem 0 .6rem;align-items:center}
+#stock #searchStock{display:grid;grid-template-columns:minmax(11rem,2fr) minmax(8rem,1fr) minmax(10rem,1fr) auto;grid-template-areas:"q f s ." "query filter sort submit";gap:.25rem .7rem;padding:.4rem 0}
+#stock #searchStock label{font-size:.84rem;grid-column:auto}
+#stock #searchStock label[for=lookup]{grid-area:q}#lookup{grid-area:query}
+#stock #searchStock label[for=stockBalance]{grid-area:f}#stockBalance{grid-area:filter}#stock #searchStock button{grid-area:submit}
+#stock #items{max-height:36rem;overflow:auto;border-radius:.4rem}
+#stock #items th{position:sticky;top:0;background:#f0f4f5;z-index:1;white-space:nowrap}
+#stock #items td:nth-child(n+3),#stock #items th:nth-child(n+3){text-align:right}
+#stock #items td:nth-child(5){color:var(--muted)}
+#stock #items .inventory-deficit{color:#9a442b;font-weight:700}
+#stock #movement:not([hidden]){margin:.6rem 0;padding:1rem;background:var(--inv-tint);border-radius:.55rem}
+#stock #selectedBook:not([hidden]){padding:.8rem;margin-top:.8rem;background:var(--inv-tint)}
+#stock .inventory-restock-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(15rem,1fr);gap:1rem}
+#invRestockList{max-height:39rem;overflow:auto}
+#stock .inv-suggestion{display:flex;justify-content:space-between;align-items:center;gap:.65rem;padding:.85rem .4rem;border-bottom:1px solid var(--inv-rule)}
+#stock .inv-suggestion h4{margin:0;font:650 .98rem var(--heading)}
+#stock .inv-suggestion p,#stock .inventory-list-heading p,#invDraftCount{margin:.25rem 0}
+#stock .inv-suggestion button,#stock .inv-draft-line button{font:.83rem var(--heading);min-height:2.65rem}
+#stock .inventory-draft{align-self:start;border-radius:.65rem;border:1px solid var(--inv-rule);background:var(--inv-tint);padding:1rem;min-width:0}
+#stock .inv-draft-line{padding:.6rem 0;border-bottom:1px solid var(--inv-rule)}
+#stock .inv-draft-line label{display:block;font-size:.85rem}
+#stock .inv-draft-line input{width:5rem;margin-right:.4rem}
+#invCreateDraft{width:100%;margin-top:.8rem}
+@media(max-width:760px){#stock .inventory-restock-grid,#stock .inventory-insights{grid-template-columns:1fr}#stock .inventory-metrics{gap:.4rem}#stock .inventory-metric{padding:.65rem}.inventory-metric small{display:none}#stock .inventory-last{display:grid;grid-template-columns:1fr auto;align-items:center}#stock .inventory-last small{grid-column:1/-1}#stock #searchStock{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q q" "query query" "f s" "filter sort" "submit submit";grid-template-columns:repeat(2,minmax(0,1fr))}#stock .inventory-legend{gap:.25rem .5rem}}
+@media(max-width:445px){#stock .inventory-metric span{font-size:.74rem}#stock .inventory-metric strong{font-size:1.4rem}#stock .inventory-list-heading{gap:.25rem}#stock .inventory-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#stock .inv-suggestion-control{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;flex:none}
+#stock .inv-suggestion-control strong{color:var(--inv-positive);font-size:.8rem;font-variant-numeric:tabular-nums}
+#stock #invDraftLines{max-height:27rem;overflow:auto}
+#stock #searchStock label kbd{font-size:.68rem;color:var(--muted);vertical-align:middle}
+@media (pointer:coarse){#stock #searchStock label kbd{display:none}}
+#stock #items{margin:.75rem 0}#stock #items .book-link{border:0;background:none;color:var(--inv-positive);font:600 .91rem var(--heading);padding:.35rem 0;text-align:left;min-height:2.5rem}#stock #items .book-link:hover{text-decoration:underline}
+#stock #items td{font-variant-numeric:tabular-nums}
+#stock #movement:not([hidden]){display:grid;grid-template-columns:minmax(10rem,1.2fr) minmax(6rem,.7fr) minmax(10rem,1fr);align-items:end;gap:.3rem .7rem}
+#stock #movement label[for=kind]{grid-column:1;grid-row:1}#stock #kind{grid-column:1;grid-row:2}
+#stock #unitsLabel{grid-column:2;grid-row:1}#stock #units{grid-column:2;grid-row:2}
+#stock #destinationField{grid-column:3;grid-row:1/3}
+#stock #movement label[for=reference]{grid-column:1;grid-row:3}#stock #reference{grid-column:1;grid-row:4}
+#stock #movement label[for=reason]{grid-column:2;grid-row:3}#stock #reason{grid-column:2;grid-row:4}
+#stock #movement button[type=submit]{grid-column:3;grid-row:4}
+#stock #countStatus{grid-column:1 / 3;grid-row:5}
+#stock #retryCount{grid-column:3;grid-row:5}
+@media(max-width:760px){#stock #movement:not([hidden]){display:flex;flex-direction:column;align-items:stretch}#stock #movement label{align-self:flex-start}#stock #movement input,#stock #movement select{width:100%}}
+
+#stock .inventory-search-card{min-width:0;margin-top:1rem;padding:clamp(.85rem,2vw,1.35rem);border:1px solid var(--inv-rule);border-radius:.7rem;background:white}
+#stock .inventory-search-card .inventory-list-heading{margin:0 0 .7rem}
+#stock #searchStock label[for=stockSort]{grid-area:s}#stockSort{grid-area:sort}
+#stock #searchStock select,#stock #searchStock input{width:100%;min-width:0}
+@media(max-width:445px){#stock #searchStock{grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "query" "f" "filter" "s" "sort" "submit"}#stock #searchStock label:not(:first-child){margin-top:.3rem}}

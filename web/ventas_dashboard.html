@@ -1,0 +1,21 @@
+<section id="salesDashboard" hidden aria-labelledby="salesTitle">
+  <div class="sales-heading"><div><h1 id="salesTitle">Ventas</h1><p id="salesScope"></p></div><label class="sales-source">Fuente de datos<select id="salesSource"><option value="archivo">Historial de la tienda</option><option value="piloto">Operaciones del piloto</option></select></label></div>
+  <form id="salesDates" class="sales-filters">
+    <div class="sales-periods" role="group" aria-label="Período"><button type="button" data-days="7">7 días</button><button type="button" data-days="30">30 días</button><button type="button" data-days="90">90 días</button><button type="button" data-days="custom">Personalizado</button></div>
+    <div id="salesCustom" hidden><label>Desde<input type="date" id="salesFrom" required></label><label>Hasta<input type="date" id="salesTo" required></label><button>Aplicar</button></div>
+    <span id="salesRange"></span>
+  </form>
+  <p id="salesStatus" role="status"></p><button type="button" class="quiet" id="salesRetry" hidden>Volver a consultar</button>
+  <div id="salesData" hidden>
+    <p id="salesCoverage"></p>
+    <dl id="salesMetrics"></dl>
+    <div class="sales-panels">
+      <section class="sales-card sales-trend"><h2>Ventas por día</h2><p id="salesTrendNote"></p><div id="salesPlot"></div></section>
+      <section class="sales-card"><h2>Cobros por medio de pago</h2><p id="salesPayNote"></p><div id="salesMethods"></div></section>
+    </div>
+    <section class="sales-card sales-daily"><div class="sales-list-head"><h2>Detalle diario</h2><p id="salesDailyCount"></p></div><div class="table-scroll" id="salesDays"></div>
+      <div class="sales-paging" id="salesPaging" hidden><button type="button" class="quiet" id="salesPrev">Anterior</button><span id="salesPage"></span><button type="button" class="quiet" id="salesNext">Siguiente</button></div>
+    </section>
+  </div>
+  <dialog id="salesDayDialog" aria-labelledby="salesDayTitle"><div class="sales-list-head"><h2 id="salesDayTitle"></h2><button type="button" class="quiet" id="salesDayClose" autofocus>Cerrar</button></div><p id="salesDayScope"></p><div id="salesDayContent"></div><button type="button" id="salesDayOpen">Abrir documentos del día</button></dialog>
+</section>

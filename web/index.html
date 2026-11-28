@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3b2a"><title>Anaquel · Librería</title>
+<link rel="stylesheet" href="/mesa_autocompletar_producto.css"><script defer src="/mesa_autocompletar_producto.js"></script>
+<link rel="stylesheet" href="/erp.css">
+<link rel="stylesheet" href="/ventas_dashboard.css">
+<link rel="stylesheet" href="/inventario_dashboard.css">
+<link rel="stylesheet" href="/documentos_panel.css">
+<link rel="stylesheet" href="/pos.css">
+<script defer src="/mesa_nav.js"></script>
+<script defer src="/mesa_orden.js"></script>
+<script defer src="/mesa_sesion.js"></script>
+<script defer src="/arqueo.js"></script><script defer src="/tarjetas.js"></script>
+<script defer src="/documentos_panel.js"></script>
+
+<script defer src="/documentos.js"></script>
+<script defer src="/gestion.js"></script>
+<script defer src="/inventario_dashboard.js"></script>
+<link rel="stylesheet" href="/mesa_comprobantes_caja.css"><script defer src="/mesa_comprobantes_caja.js"></script>
+  <script defer src="/etiquetas.js"></script>
+<link rel="stylesheet" href="/mesa_importar_inventario.css"><script defer src="/mesa_importar_inventario.js"></script>
+<script defer src="/fuentes.js"></script>
+<script defer src="/historia.js"></script>
+<script defer src="/ventas_dashboard.js"></script>
+<script type="module" src="/caja.js"></script>
+<script defer src="/erp_shell.js"></script>
+<script defer src="/tienda.js"></script>
+<link rel="stylesheet" href="/comprobante_efectivo.css">
+</head><body>
+<svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.2c3.5-1.4 6.5-.8 9 1.2 2.5-2 5.5-2.6 9-1.2v13.2c-3.4-1.2-6.4-.6-9 1.3-2.6-1.9-5.6-2.5-9-1.3z M12 6.4v13"/></symbol><symbol id="i-sales" viewBox="0 0 24 24"><path d="M3 20h18 M5 15l5-5 4 3 6-8 M15 5h5v5"/></symbol><symbol id="i-pos" viewBox="0 0 24 24"><path d="M4 21h16v-5H4z M7 16V4h10v12 M10 8h4 M10 12h4"/></symbol><symbol id="i-hold" viewBox="0 0 24 24"><path d="M5 4h14v17l-7-4-7 4z"/></symbol><symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10 M7 5l9 4"/></symbol><symbol id="i-buy" viewBox="0 0 24 24"><path d="M3 4h3l2 11h10l3-8H7 M9 19h1 M17 19h1"/></symbol><symbol id="i-lot" viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11H3z M7 20v-8h10v8 M7 15h10"/></symbol><symbol id="i-price" viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L3 10z M7 7h.1"/></symbol><symbol id="i-catalog" viewBox="0 0 24 24"><path d="M3 5h4v15H3z M10 4h4v16h-4z M16 6l3-1 3 14-3 1z"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 16v-2 M11 16v-5 M14 16v-3"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><path d="M3 4h18v5H3z M5 9v11h14V9 M10 13h4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M16 16l5 5 M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18 M3 12h18 M3 18h18"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H4v16h6 M8 12h13 M16 7l5 5-5 5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14 M19 5L5 19"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2c0-5-14-5-14 0v2 M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></symbol></svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+<a class="mesa-return" href="/app/inicio">Volver al espacio de trabajo</a>
+<div class="erp-layout">
+<aside id="sidebar" class="sidebar global-nav" aria-label="Navegación de la librería">
+<div class="brandline"><a href="/" class="wordmark" data-route><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Anaquel</a><button class="icon-button mobile-only" id="closeMenu" aria-label="Cerrar menú"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+<nav id="tabs" aria-label="Secciones de Anaquel"><div class="nav-group"><p>Operación</p><a href="/gestion#ventas" data-module="salesDashboard" data-route><svg class="icon" aria-hidden="true"><use href="#i-sales"></use></svg><span>Ventas</span></a><a href="/caja" data-module="cash" data-route><svg class="icon" aria-hidden="true"><use href="#i-pos"></use></svg><span>Punto de venta</span></a><a href="/gestion#apartados" data-module="apartados" data-route><svg class="icon" aria-hidden="true"><use href="#i-hold"></use></svg><span>Apartados</span></a></div><div class="nav-group"><p>Mercancía</p><a href="/gestion#inventario" data-module="stock" data-route><svg class="icon" aria-hidden="true"><use href="#i-stock"></use></svg><span>Inventario</span></a><a href="/app/pedidos-proveedor" data-module="compras" data-route><svg class="icon" aria-hidden="true"><use href="#i-buy"></use></svg><span>Pedidos y entregas</span></a><a href="/gestion#catalogo" data-module="catalog" data-route><svg class="icon" aria-hidden="true"><use href="#i-catalog"></use></svg><span>Catálogo</span></a><a href="/gestion#precios" data-module="precios" data-route><svg class="icon" aria-hidden="true"><use href="#i-price"></use></svg><span>Precios</span></a></div><div class="nav-group"><p>Análisis</p><a href="/gestion#informes" data-module="reports" data-route><svg class="icon" aria-hidden="true"><use href="#i-report"></use></svg><span>Informes</span></a><a href="/gestion#historia" data-module="history" data-route id="historyHome" hidden><svg class="icon" aria-hidden="true"><use href="#i-archive"></use></svg><span>Archivo histórico</span></a></div></nav>
+</aside><button id="navScrim" class="scrim" hidden tabindex="-1" aria-label="Cerrar menú"></button>
+<div class="main-column"><header class="appbar">
+<button class="icon-button mobile-only" id="openMenu" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+<div class="crumb"><span>Librería</span><i aria-hidden="true">/</i><strong id="activeTitle">Acceso</strong></div>
+<button id="openSearch" class="command-button"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span>Buscar en Anaquel</span><kbd>⌘ K</kbd></button>
+<div class="user-info"><span class="avatar" id="avatar"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span><div><strong id="operatorLabel">Mi cuenta</strong><small id="roleLabel">Acceso de personal</small></div></div>
+<button id="gestionLogout" class="icon-button" hidden title="Cerrar sesión" aria-label="Cerrar sesión"><svg class="icon" aria-hidden="true"><use href="#i-exit"></use></svg></button>
+</header><main id="main" tabindex="-1"><p id="homeNotice" role="status"></p>
+{{POS}}
+<div id="managementPage" hidden>{{GESTION}}</div></main></div></div>
+<dialog id="commandDialog" aria-labelledby="commandTitle"><div class="section-head"><h2 id="commandTitle">Buscar en Anaquel</h2><button class="icon-button" id="closeSearch" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div><label class="command-input"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="commandQuery" autocomplete="off" placeholder="Sección, título, ISBN o autor" aria-label="Buscar sección o artículo"></label><div id="commandResults"></div></dialog>
+</body></html>

@@ -1,0 +1,107 @@
+<div id="cashPage" hidden>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="login" class="pos-login" aria-labelledby="posLoginTitle">
+    <h1 id="posLoginTitle">Entrar a caja</h1>
+    <p>Identifíquese para abrir o continuar su turno.</p>
+    <form id="auth"><label for="token">Clave de caja</label><input type="password" id="token" autocomplete="current-password" required><button>Entrar a caja</button></form>
+    <a href="/guia-de-caja" target="_blank" rel="noopener">Guía de caja</a>
+  </section>
+  <div id="workspace" hidden>
+    <div class="pos-heading"><div><h1>Caja</h1><p id="cashIdentity"></p></div><div class="pos-heading-actions"><a href="/guia-de-caja" target="_blank" rel="noopener">Guía de caja</a><button type="button" class="quiet" id="logout">Salir de caja</button></div></div>
+    <section id="posShift" aria-label="Turno de caja">
+      <div class="pos-shift-state"><span class="pos-state-dot" aria-hidden="true"></span><strong id="turn"></strong></div>
+      <button type="button" id="myReceipts" class="secondary" aria-haspopup="dialog">Mis comprobantes</button>
+        <details id="shiftMenu"><summary>Arqueo de caja</summary><div class="pos-shift-body">
+        <form id="count">
+          <p id="closeReviewNotice" role="status" hidden>El turno cambió. Revise las diferencias actualizadas y confirme el cierre.</p>
+          <details id="cashBasis" hidden><summary>Ver desglose del efectivo esperado</summary><dl id="cashBasisRows"></dl></details>
+          <label id="denominationChoice" for="denominationMode" class="cash-pieces-choice" hidden><input id="denominationMode" type="checkbox" aria-controls="denominationEntry">Contar por denominación</label>
+            <fieldset id="denominationEntry" hidden><legend>Billetes y monedas</legend>
+              <p id="denominationHint">Anota cuántas piezas hay de cada valor. En $20 suma billetes y monedas.</p>
+              <div id="denominationFields"></div>
+              <label for="denominationZero" class="cash-pieces-choice"><input type="checkbox" id="denominationZero">Confirmo que no hay efectivo</label>
+              <output id="denominationTotal" aria-live="polite"></output>
+            </fieldset>
+            <label id="cashLabel" for="cash">Fondo inicial en MXN</label>
+          <input id="cash" inputmode="decimal" placeholder="0.00" required>
+          <output id="cashVariance" for="cash" hidden></output>
+          <fieldset id="terminalSection" hidden><legend>Terminal de tarjetas</legend>
+            <p id="terminalNet"></p><p id="terminalBasis"></p>
+            <label class="pos-terminal-choice"><input type="checkbox" id="terminalCompare" aria-controls="terminalEntry"> Comparar con el corte de la terminal</label>
+            <div id="terminalEntry" hidden>
+              <label for="terminalTotal">Neto del corte de la terminal (MXN)</label>
+              <input id="terminalTotal" type="text" inputmode="text" placeholder="0.00" autocomplete="off" aria-describedby="terminalHint terminalVariance">
+              <small id="terminalHint">Puede ser cero o negativo si hubo más devoluciones que cobros.</small>
+              <output id="terminalVariance" for="terminalTotal" aria-live="polite"></output>
+              <label for="terminalReference">Referencia del lote (opcional)</label>
+              <input id="terminalReference" maxlength="40" aria-describedby="terminalVariance" placeholder="Ej. Lote 47" autocomplete="off">
+            </div>
+          </fieldset>
+          <button id="shiftButton">Abrir turno</button>
+        </form>
+        <div id="shiftCards" hidden></div>
+      </div></details>
+    </section>
+    <div id="recovery" class="pos-recovery" hidden><h2>Operación por confirmar</h2><p id="recoveryText" role="status"></p><button type="button" id="retry" hidden>Recuperar operación pendiente</button><button type="button" id="pendingReceipts" class="secondary" aria-haspopup="dialog" hidden>Consultar mis comprobantes</button><button type="button" id="sync" hidden>Actualizar turno</button></div>
+    <section id="cashEntrySlip" aria-labelledby="cashEntryTitle" hidden>
+        <h2 id="cashEntryTitle">Comprobante de efectivo</h2><p id="cashEntryMeta" role="status"></p>
+        <div class="cash-entry-actions"><button type="button" class="secondary" id="printCashEntry" disabled>Imprimir comprobante</button><button type="button" class="secondary" id="readCashEntry" hidden>Volver a consultar</button></div>
+        <details id="cashEntryDetails" hidden><summary>Ver comprobante</summary><pre id="cashEntryPaper"></pre></details>
+      </section>
+      <section id="closingSlip" aria-labelledby="closingSlipTitle" hidden>
+      <div class="pos-ticket-head"><div><h2 id="closingSlipTitle">Comprobante de cierre</h2><p id="closingSlipMeta"></p></div>
+        <div class="pos-ticket-actions"><button type="button" class="quiet" id="viewClosingSlip" aria-expanded="false" aria-controls="closingPaper">Ver comprobante</button><button type="button" class="quiet" id="printClosingSlip">Imprimir cierre</button></div>
+      </div><pre id="closingPaper"></pre>
+    </section>
+    <section id="ticket" hidden><div class="pos-ticket-head"><div><h2>Ticket de venta</h2><p id="receiptMeta"></p></div><div class="pos-ticket-actions"><button type="button" class="quiet" id="togglePaper" aria-expanded="false" aria-controls="paper">Ver ticket</button><button type="button" class="quiet" id="print">Imprimir copia</button></div></div><pre id="paper"></pre></section>
+    <div id="checkout" hidden>
+      <section class="basket pos-card" aria-labelledby="posSaleTitle">
+        <div class="pos-sale-head"><h2 id="posSaleTitle">Venta en curso</h2><span id="itemCount"></span></div>
+        <form id="search"><label for="q">Escanear o buscar <kbd>F2</kbd></label><input id="q" placeholder="ISBN, código, título o autor" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button>Buscar</button></form>
+        <p id="scanState" role="status" aria-live="polite"></p><ol id="scanQueue" aria-label="Lecturas pendientes" hidden></ol><div id="matches"></div>
+        <div class="pos-lines-head" aria-hidden="true"><span>Artículo</span><span>Importe</span></div>
+        <ul id="cart" aria-label="Artículos de la venta"></ul>
+        <a class="hold-link" href="/gestion#apartados" data-route>Consultar apartados</a>
+      </section>
+      <section class="payment pos-card" aria-labelledby="posPaymentTitle">
+        <div class="pos-total"><h2 id="posPaymentTitle">Total a cobrar</h2><span>MXN</span><strong id="total"></strong></div>
+        <form id="payment">
+          <fieldset><legend>Forma de pago</legend><div class="modes">
+            <label><input id="modeCash" type="radio" name="mode" value="efectivo" checked>Efectivo</label>
+            <label><input id="modeCard" type="radio" name="mode" value="tarjeta">Tarjeta</label>
+            <label><input id="modeSplit" type="radio" name="mode" value="mixto">Mixto</label>
+          </div></fieldset>
+          <div id="cardField" class="field" hidden><label for="card">Importe en tarjeta (MXN)</label><input id="card" value="0" inputmode="decimal"></div>
+          <div id="cardTypeField" class="field" hidden><label for="cardType">Tipo de tarjeta (opcional)</label><select id="cardType"></select></div>
+            <div id="saleSlipField" hidden><label for="saleSlipReference">Folio del voucher de cobro (opcional)</label><input id="saleSlipReference" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Folio del comprobante de la terminal"></div>
+          <div id="cashField" class="field"><label for="tendered">Efectivo recibido (MXN)</label><input id="tendered" placeholder="Opcional" inputmode="decimal"></div>
+          <output id="change" aria-live="polite"></output>
+          <button id="charge"><span id="chargeText">Registrar pago de prueba</span><kbd>F4</kbd></button>
+        </form>
+      </section>
+    </div>
+    <section id="posTools" aria-label="Operaciones del puesto">
+      <details id="findClosingSlip"><summary>Consultar el último cierre de caja</summary><button type="button" class="quiet" id="lastClosingSlip">Consultar último cierre</button><p id="closingLookupStatus" role="status"></p></details>
+      <details id="findCashEntry"><summary>Buscar comprobante de efectivo</summary><form id="cashEntryLookup"><label for="cashEntryFolio">Escanear comprobante o escribir folio</label><input id="cashEntryFolio" required maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Ver comprobante</button></form></details>
+          <details id="findTicket"><summary>Buscar ticket o comprobante de devolución</summary><form id="receiptSearch"><label for="folio">Escanear comprobante o escribir folio</label><input id="folio" required maxlength="64" autocomplete="off" spellcheck="false"><button>Consultar folio</button></form></details>
+      <details id="refundMenu" hidden><summary>Devolver una partida del ticket</summary><form id="refund">
+        <label for="refundBook">Partida</label><select id="refundBook" required></select><label for="refundQty">Unidades</label><input id="refundQty" type="number" min="1" value="1" required>
+        <label id="refundCardLabel" for="refundCard">Reembolso en tarjeta (MXN)</label><input id="refundCard" value="0" inputmode="decimal"><div id="refundSlipField" hidden><label for="refundSlipReference">Folio del voucher de devolución (opcional)</label><input id="refundSlipReference" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Folio del reembolso en la terminal"></div>
+        <label for="refundReason">Motivo de la devolución</label><input id="refundReason" maxlength="240" required><button id="submitRefund">Registrar devolución de prueba</button>
+      </form></details>
+      <details id="drawerMenu" hidden><summary>Entrada o salida de efectivo</summary><form id="drawer">
+        <label for="direction">Movimiento</label><select id="direction"><option value="salida">Salida de caja</option><option value="entrada">Entrada a caja</option></select>
+        <label for="drawerAmount">Importe (MXN)</label><input id="drawerAmount" inputmode="decimal" required><label for="drawerReason">Motivo</label><input id="drawerReason" maxlength="240" required><button>Registrar movimiento</button>
+      </form></details>
+    </section>
+  </div>
+</div>
+
+<dialog id="openPriceDialog" aria-labelledby="openPriceTitle" aria-describedby="openPriceProduct">
+  <form id="openPriceForm"><h2 id="openPriceTitle">Precio abierto</h2><p id="openPriceProduct"></p>
+    <label for="openPriceAmount">Precio por unidad (MXN)</label>
+    <input id="openPriceAmount" type="text" inputmode="decimal" autocomplete="off" maxlength="10" enterkeyhint="done" required>
+    <p id="openPriceHint"></p><p id="openPriceError" role="alert"></p>
+    <div><button type="submit">Añadir a la venta</button><button type="button" class="secondary" id="openPriceCancel">Cancelar</button></div>
+  </form>
+</dialog>

@@ -1,0 +1,8 @@
+.mac-product {position:fixed;inset:auto;z-index:1000;box-sizing:border-box;margin:0;padding:.2rem;background:#fff;color:#203d32;border:1px solid #aab6ac;border-radius:.45rem;box-shadow:0 .4rem 1rem #142b221c;overflow:auto;overscroll-behavior:contain;text-align:left;font:inherit}
+.mac-product[hidden] {display:none}
+.mac-product .mac-notice {margin:0;padding:.3rem .5rem;color:#49594f;font-size:.75rem}
+.mac-product [role=option] {display:grid;gap:.13rem;min-height:40px;box-sizing:border-box;align-content:center;padding:.42rem .55rem;cursor:pointer;overflow-wrap:anywhere}
+.mac-product [role=option]+[role=option] {border-top:1px solid #e2e9e3}
+.mac-product [role=option]:hover,.mac-product [role=option][aria-selected=true] {background:#e7efe8;outline:2px solid #557764;outline-offset:-2px}
+.mac-product strong {font-size:.9rem;line-height:1.3}
+.mac-product small {font-size:.77rem;line-height:1.35;color:#49594f}

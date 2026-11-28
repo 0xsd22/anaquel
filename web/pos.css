@@ -1,0 +1,144 @@
+@media screen {
+#cashPage{--pos-line:var(--line,#d2d9d2);--pos-green:var(--green,#1f3b2a);color:var(--ink,#222f29);font-family:var(--heading,Arial,sans-serif);min-width:0}
+#cashPage h1,#cashPage h2,#cashPage p,#cashPage ul{margin:0}
+#cashPage h1{font-size:clamp(1.95rem,3vw,2.6rem);line-height:1.13;letter-spacing:-.05em}
+#cashPage h2{font-size:1.08rem;line-height:1.3;letter-spacing:-.025em}
+#cashPage label,#cashPage legend{font:600 .86rem var(--heading,Arial)}
+#cashPage input,#cashPage select,#cashPage button{font:600 .88rem var(--heading,Arial);min-height:44px}
+#cashPage input:not([type=radio]),#cashPage select{background:#fff;border:1px solid #a9b6ae;border-radius:.45rem;padding:.55rem .7rem;width:100%;min-width:0}
+#cashPage button{border-radius:.44rem;padding:.45rem .85rem;background:var(--pos-green);border:1px solid var(--pos-green);color:white;cursor:pointer}
+#cashPage button.quiet,#cashPage button.remove,#cashPage button.pos-unit{background:#fff;color:var(--ink);border-color:var(--pos-line)}
+#cashPage button:disabled{opacity:.48;cursor:not-allowed}
+.pos-heading,.pos-heading-actions,.pos-sale-head,.pos-ticket-head,.pos-ticket-actions,.pos-shift-state {display:flex;align-items:center;gap:.65rem}
+.pos-heading,.pos-sale-head,.pos-ticket-head{justify-content:space-between}
+.pos-heading{flex-wrap:wrap;gap:.8rem;margin:0 0 1rem}
+#cashIdentity,.pos-login p,#receiptMeta{color:var(--muted);font-size:.85rem;margin-top:.2rem!important}
+#cashPage a{color:var(--pos-green);font-size:.85rem;font-weight:600}
+#cashPage #status:empty{display:none}
+#cashPage #status:not(:empty),#cashPage .pos-recovery{padding:.8rem 1rem;margin:.7rem 0;border:1px solid #d4b877;border-left:.25rem solid #9d7225;color:#5f4319;background:#fff7e6;border-radius:.4rem}
+#cashPage #status[data-level=success]{background:#edf6ee;color:#21452c;border-color:#b6d0bc}
+.pos-recovery p{margin:.35rem 0 .55rem!important}
+.pos-login{background:white;border:1px solid var(--pos-line);border-radius:.7rem;padding:clamp(1.2rem,3vw,2.2rem)}
+#cashPage #login{max-width:29rem;margin:clamp(2rem,9vh,6rem) auto}
+#cashPage #auth{display:grid;gap:.45rem;margin:1.2rem 0 .8rem}
+#posShift{background:#f3f6f2;border:1px solid var(--pos-line);border-radius:.6rem;padding:.75rem .95rem;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.6rem;margin-bottom:1rem}
+.pos-state-dot{background:#8f9891;border-radius:50%;height:.54rem;width:.54rem;flex:none}
+#posShift[data-open=true] .pos-state-dot{background:#3d8050}
+#cashPage #turn{color:var(--ink);font-size:.88rem;margin:0;line-height:1.7}
+#cashPage summary{color:var(--pos-green);font:650 .89rem var(--heading,Arial);cursor:pointer}
+#shiftMenu[open]{min-width:min(23rem,100%)}
+.pos-shift-body{padding:.45rem 0 .2rem}
+#cashPage #count{display:grid;gap:.45rem;max-width:30rem}
+#cashPage #closeReviewNotice{background:#fff5df;border-left:3px solid #9c752f;padding:.6rem .75rem;font-size:.85rem}
+#cashPage #count>input{max-width:15rem}
+#cashPage #count>button{justify-self:start;margin-top:.25rem}
+#terminalSection{min-width:0;margin:.45rem 0 0;padding:.65rem .8rem;border:1px solid var(--pos-line);border-radius:.45rem;background:#fff}
+#cashPage #terminalNet{font-weight:650;font-size:.9rem}
+#cashPage #terminalBasis,#terminalHint{font-size:.78rem;color:var(--muted)}
+#cashPage .pos-terminal-choice{display:flex;align-items:center;min-height:44px;gap:.5rem;cursor:pointer}
+#cashPage #terminalCompare{width:1.1rem;height:1.1rem;min-height:0;margin:0;padding:0;accent-color:var(--pos-green)}
+#terminalEntry{display:grid;gap:.3rem;padding:.35rem 0 .1rem}
+#cashPage #cashVariance,#cashPage #terminalVariance{font-size:.84rem;font-weight:650;font-variant-numeric:tabular-nums}
+#terminalVariance{margin-bottom:.45rem}
+#count output[data-difference=true]{color:#865021}
+#count output[data-difference=false]{color:var(--pos-green)}
+#shiftCards{margin-top:.8rem}
+#shiftCards p{font-size:.8rem}
+#cashPage #checkout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(16.5rem,1fr);gap:1rem;align-items:start}
+#cashPage .pos-card,#cashPage #ticket,#cashPage #closingSlip,#posTools details{background:white;border:1px solid var(--pos-line);border-radius:.7rem}
+#cashPage .basket{display:block;padding:clamp(.9rem,1.7vw,1.4rem)}
+.pos-sale-head{padding-bottom:.8rem;border-bottom:1px solid var(--pos-line)}
+#itemCount{font-size:.83rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#cashPage #search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem;margin:.9rem 0 0}
+#cashPage #search label{grid-column:1/-1}
+#cashPage #search input{font-size:1rem}
+#cashPage #scanState{font-size:.82rem;color:var(--muted);padding-top:.25rem}
+#cashPage #matches:empty{display:none}
+#cashPage #matches{display:grid;gap:.3rem;margin:.6rem 0;max-height:14rem;overflow:auto}
+#cashPage #matches button{text-align:left;background:white;color:var(--ink);border-color:var(--pos-line)}
+#cashPage #matches small{display:block;font-weight:400}
+.pos-lines-head{display:flex;justify-content:space-between;margin-top:.85rem;background:#f1f4f0;padding:.45rem .5rem;font-weight:600;font-size:.76rem;color:var(--muted);border-radius:.2rem}
+#cashPage #cart{padding:0;list-style:none}
+#cashPage #cart li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:start;border-bottom:1px solid var(--pos-line);padding:.7rem .45rem}
+#cashPage #cart li.empty{display:block;text-align:center;padding:1.7rem .5rem;color:var(--muted);font-size:.9rem}
+#cart strong,#cart small{display:block;overflow-wrap:anywhere}
+#cart small{font-size:.77rem;color:var(--muted);margin:.2rem 0}
+#cart .pos-unit-controls{display:flex;align-items:center;gap:.4rem;margin-top:.5rem}
+#cashPage #cart .pos-unit{padding:0;min-height:2rem;min-width:2.2rem;font-size:1rem}
+#cart .line-amount{font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
+#cashPage .hold-link{display:inline-block;margin-top:.8rem}
+#cashPage .payment{padding:0;border-top:1px solid var(--pos-line)}
+.pos-total{background:var(--pos-green);color:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;padding:1.15rem 1.2rem;border-radius:.65rem .65rem 0 0}
+#cashPage .pos-total h2{color:white}
+.pos-total span{font:600 .77rem var(--heading);color:#deeadc}
+#cashPage #total{color:white;grid-column:1/-1;font:700 clamp(2.15rem,3.7vw,3.4rem) var(--heading);font-variant-numeric:tabular-nums;letter-spacing:-.055em;margin-top:.22rem;overflow-wrap:anywhere}
+#cashPage #payment{display:grid;gap:.8rem;padding:1rem 1.2rem}
+#payment fieldset{margin:0;border:0;padding:0;min-width:0}
+#cashPage .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;margin:.35rem 0 0}
+#cashPage .modes label{background:#fff;border:1px solid var(--pos-line);color:var(--ink);border-radius:.4rem;min-height:44px;display:flex;align-items:center;justify-content:center;gap:.25rem;padding:.25rem;cursor:pointer}
+#cashPage .modes label:has(:checked){background:#e6efe7;color:var(--pos-green);border-color:var(--pos-green)}
+#cashPage .modes input{width:.9rem;height:.9rem;min-height:0;margin:0;accent-color:var(--pos-green)}
+#cashPage #payment .field{display:grid;gap:.3rem}
+#cashPage #change{font:600 .88rem var(--heading);color:var(--ink)}
+#cashPage #charge{display:flex;justify-content:space-between;align-items:center;min-height:3rem}
+#cashPage #ticket,#cashPage #closingSlip{padding:.85rem 1rem;margin:0 0 1rem;border-left:3px solid var(--pos-green)}
+#ticket[data-preview=false] #paper,#closingSlip[data-preview=false] #closingPaper{display:none}
+#closingSlipMeta,#closingLookupStatus{color:var(--muted);font-size:.85rem}
+#findClosingSlip button{margin-top:.5rem}
+#ticket #paper,#closingSlip #closingPaper{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font:1rem/1.4 monospace;background:#f6f6f1;margin-top:.7rem;padding:.7rem}
+#posTools{display:flex;align-items:start;gap:.55rem;flex-wrap:wrap;margin-top:.9rem}
+#posTools details{flex:1 1 12rem;padding:.6rem .8rem;min-width:0}
+#posTools form{display:grid;gap:.35rem;margin-top:.65rem}
+@media(min-width:761px) and (max-width:1000px){#posShift:has(#shiftMenu[open]){grid-template-columns:1fr}}
+@media(max-width:760px){#cashPage #checkout{grid-template-columns:1fr}#posShift{grid-template-columns:1fr}.pos-ticket-head{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:430px){.pos-heading-actions{gap:.4rem}#cashPage .pos-total{padding:.9rem}#cashPage #payment{padding:.85rem}}
+}
+@media screen{
+#cashPage #chargeText,#cashPage #search button,#cashPage #shiftButton{font-family:var(--control,monospace)}
+#cashPage #logout{margin:0}
+#cashPage #cart .pos-unit-controls>span{font-variant-numeric:tabular-nums;font-weight:650;min-width:1.3rem;text-align:center}
+}
+@media print{
+@page{margin:3mm}
+html,body,main,#cashPage,#workspace,#ticket,#closingSlip{background:#fff!important;color:#000!important;margin:0!important;padding:0!important;max-width:none!important;min-height:0!important}
+#workspace>:not(#ticket):not(#closingSlip),#workspace:not([data-print=close])>#closingSlip,#workspace[data-print=close]>#ticket,#cashPage>#status,#cashPage>#login{display:none!important}
+#cashPage .pos-ticket-head{display:block}
+#cashPage #receiptMeta,#closingSlipMeta,#cashPage .pos-ticket-actions{display:none!important}
+#cashPage #ticket,#cashPage #closingSlip{border:0!important;box-shadow:none!important;border-radius:0!important;font-family:monospace}
+#cashPage #ticket h2,#cashPage #closingSlip h2{font:700 10pt/1.3 monospace;margin:0 0 1mm;color:#000}
+#cashPage #ticket #paper,#cashPage #closingSlip #closingPaper{display:block!important;font:10pt/1.3 monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#000;margin:0;padding:0}
+}
+#denominationEntry {min-width:0;margin:.3rem 0;padding:.65rem .75rem;border:1px solid #bbc9bf;border-radius:.45rem;background:white}
+#denominationEntry legend {padding:0 .25rem;font-weight:650}
+#denominationHint {margin:.25rem 0 .6rem;font-size:.82rem}
+#denominationFields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));gap:.45rem .6rem}
+#cashPage #denominationFields label {display:grid;gap:.15rem;font-size:.79rem}
+#cashPage #denominationFields input {box-sizing:border-box;width:100%;min-width:0}
+#cashPage .cash-pieces-choice {display:flex;align-items:center;gap:.5rem;min-height:2.65rem;cursor:pointer}
+#cashPage .cash-pieces-choice input[type=checkbox] {flex:none;width:1.1rem;min-height:auto;height:1.1rem}
+#denominationTotal {display:block;min-height:1.4em;font-size:.9rem;font-weight:650}
+
+#openPriceDialog{box-sizing:border-box;width:min(26rem,calc(100vw - 2rem));border:1px solid #8e9b93;border-radius:.7rem;padding:1.25rem;color:#24372b}
+#openPriceDialog::backdrop{background:rgb(24 41 34 / 42%)}
+#openPriceForm{display:grid;gap:.6rem}
+#openPriceForm :is(h2,p){margin:0;overflow-wrap:anywhere}
+#openPriceForm p:empty{display:none}
+#openPriceForm input{box-sizing:border-box;font:inherit;min-height:44px;width:100%;padding:.45rem}
+#openPriceForm div{display:flex;gap:.45rem;flex-wrap:wrap}
+#openPriceError{color:#843321}
+
+#cart li[data-stock-conflict]{border-inline-start:3px solid #a14e29;padding-inline-start:.65rem}
+#cart .pos-stock-warning{margin:.45rem 0;color:#77371c;font-weight:650;font-size:.88rem}
+#cart .pos-stock-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+#cart .pos-stock-actions button{min-height:44px;max-width:100%;white-space:normal;text-align:start}
+
+[data-ticket-barcode]{display:block;margin:2mm 0;max-width:100%;background:white}
+@media print{[data-ticket-barcode]{max-width:none;break-inside:avoid;print-color-adjust:exact}}
+
+#scanQueue:not([hidden]){margin:.25rem 0;padding-left:1.8rem;max-height:6.5rem;overflow:auto;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+#scanQueue li:first-child{color:var(--ink);font-weight:600}
+#matches [data-scan-discard]{background:transparent}
+
+#cashBasisRows{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .75rem;margin:.5rem 0;font-size:.83rem}
+#cashBasisRows dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#cashBasisRows :nth-last-child(-n+2){padding-top:.3rem;border-top:1px solid var(--line);font-weight:700}

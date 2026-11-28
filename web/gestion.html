@@ -1,0 +1,91 @@
+<p role="status" id="message" aria-live="polite"></p>
+<section id="access" class="access-card"><span class="login-mark" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+<h1 id="accessTitle">Entrar a Anaquel</h1><p id="accessHint">Escriba su clave individual para abrir su espacio de trabajo.</p>
+<form id="signIn"><label for="credential">Clave individual</label><input type="password" id="credential" autocomplete="current-password" required><button id="managementSubmit">Entrar</button></form><a href="/caja" data-route>Acceder al punto de venta</a></section>
+<div id="desk" hidden><span id="identity" class="sr-only"></span>
+<section id="pending" class="notice" hidden><p>Hay una operación pendiente de confirmar.</p><button id="gestionRetry">Recuperar operación</button></section>
+{{VENTAS_DASHBOARD}}
+<section id="documents" class="panel" hidden><h2 id="documentTitle"></h2><p class="erp-intro" id="documentIntro"></p><nav id="documentModes" aria-label="Opciones de documentos"></nav><div id="documentView"></div></section>
+<section id="stock" class="panel" aria-labelledby="inventoryTitle">
+  <div class="inventory-heading"><h2 id="inventoryTitle">Inventario</h2><span id="inventoryLocation" hidden></span></div>
+  <nav class="inventory-modes" aria-label="Vistas de inventario"><button type="button" id="invViewStock" aria-pressed="true">Existencias</button><button type="button" id="invViewRestock" aria-pressed="false">Reposición</button></nav>
+  <div id="invStockWorkspace">
+  <div id="inventoryOverview" aria-busy="true">
+    <div class="inventory-metrics">
+      <button type="button" data-stock-filter="local" class="inventory-metric"><span>Artículos registrados</span><strong id="invArticles">—</strong><small>Ver inventario <b aria-hidden="true">↗</b></small></button>
+      <div class="inventory-metric"><span>Ejemplares en existencia</span><strong id="invUnits">—</strong><small>Suma de saldos positivos</small></div>
+      <button type="button" data-stock-filter="apartado" class="inventory-metric"><span>Ejemplares apartados</span><strong id="invHeld">—</strong><small id="invHeldNote">Ver apartados vigentes</small></button>
+    </div>
+    <div class="inventory-insights">
+      <section class="inventory-distribution" aria-labelledby="inventoryDistributionTitle"><h3 id="inventoryDistributionTitle">Distribución de artículos</h3>
+        <div class="inventory-bar" aria-hidden="true"><svg viewBox="0 0 100 1" preserveAspectRatio="none"><rect id="invPositiveBar" height="1"/><rect id="invZeroBar" height="1"/><rect id="invNegativeBar" height="1"/></svg></div>
+        <div class="inventory-legend">
+          <button type="button" data-stock-filter="positivo"><i></i>Con existencias <b id="invPositive">—</b></button>
+          <button type="button" data-stock-filter="cero"><i></i>En cero <b id="invZero">—</b></button>
+          <button type="button" data-stock-filter="negativo"><i></i>Saldo negativo <b id="invNegative">—</b></button>
+        </div>
+      </section>
+      <button type="button" data-stock-filter="ultimo" class="inventory-last"><span>Último ejemplar</span><strong id="invSingle">—</strong><small>Artículos con una unidad en tienda <b aria-hidden="true">↗</b></small></button>
+    </div>
+  </div>
+  <p id="inventoryOverviewStatus" role="status"></p>
+  <section class="inventory-search-card" aria-labelledby="stockSearchTitle">
+  <div class="inventory-list-heading"><h3 id="stockSearchTitle">Buscar artículos</h3><span id="inventoryPageLabel" aria-live="polite"></span></div>
+  <form id="searchStock" class="tool-form"><label for="lookup">ISBN, código, título o autor <kbd>/</kbd></label><input id="lookup" placeholder="Buscar o escanear un código" autocomplete="off">
+    <label for="stockBalance">Mostrar</label><select id="stockBalance"><option value="">Todo el catálogo</option><option value="local">Artículos con ficha de inventario</option><option value="positivo">Con existencias</option><option value="cero">En cero</option><option value="negativo">Saldo negativo</option><option value="ultimo">Último ejemplar</option><option value="apartado">Con apartados vigentes</option></select>
+    <label for="stockSort">Ordenar por</label><select id="stockSort"><option value="existencias">Con existencias primero</option><option value="titulo">Título (A–Z)</option></select><button>Buscar</button>
+  </form>
+<div id="selectedBook" class="section-head" hidden><h3 id="selection" tabindex="-1"></h3><div class="doc-actions"><button type="button" id="stockSource" class="quiet">Ver movimientos y apertura</button><button type="button" id="printLabel" class="quiet">Imprimir etiqueta</button></div></div><form id="movement" class="tool-form" hidden><label for="kind">Movimiento</label><select id="kind"><option value="recepcion">Recibir mercancía sin pedido</option><option value="conteo">Registrar conteo físico</option><option value="devolucion_proveedor">Devolver al proveedor</option></select><label id="unitsLabel" for="units">Unidades</label><input id="units" type="number" min="1" step="1" required><div id="destinationField" class="field" hidden><label for="destination">Zona de destino</label><select id="destination"></select></div><label for="reference">Referencia del documento</label><input id="reference" maxlength="240" required><label for="reason">Motivo</label><input id="reason" maxlength="240" required><button type="submit">Registrar movimiento</button><p id="countStatus" role="status" hidden></p><button id="retryCount" type="button" hidden>Volver a contar</button></form>
+  <div id="items" class="table-scroll"></div><button id="clearStock" class="quiet" hidden>Limpiar filtros</button><div id="stockPaging" class="doc-actions" hidden><button id="stockPrev" class="quiet">Página anterior</button><button id="stockNext" class="quiet">Página siguiente</button></div>
+  </section>
+  </div>
+  <section id="invRestockWorkspace" hidden aria-labelledby="invRestockTitle">
+    <div class="inventory-list-heading"><div><h3 id="invRestockTitle">Reposición sugerida</h3><p>Demanda neta de los últimos 30 días para cubrir 14 días de venta. La sugerencia descuenta los pedidos abiertos y considera los apartados vigentes.</p></div></div>
+    <div class="inventory-restock-grid">
+      <div><p id="invRestockStatus" role="status"></p><div id="invRestockList"></div>
+        <div id="invRestockPaging" class="doc-actions" hidden><button type="button" id="invRestockPrev" class="quiet">Anterior</button><button type="button" id="invRestockNext" class="quiet">Siguiente</button></div>
+      </div>
+      <aside class="inventory-draft" aria-labelledby="invDraftTitle"><h3 id="invDraftTitle" tabindex="-1">Borrador de compra</h3><p id="invDraftCount" aria-live="polite"></p>
+        <div id="invDraftLines"></div><button type="button" id="invCreateDraft">Crear borrador y revisar</button><p id="invDraftStatus" role="status"></p></aside>
+    </div>
+  </section>
+</section>
+<section id="catalog" class="panel" hidden aria-labelledby="catalogTitle">
+<h2 id="catalogTitle">Catálogo de artículos</h2>
+<div class="catalog-workhead"><button type="button" class="quiet" id="catalogBack">Ver catálogo</button><button type="button" class="quiet erp-primary" id="catalogCreate">Nuevo artículo</button></div>
+<div id="catalogBoard"></div><div id="catalogBookForm" hidden><h3>Alta de libro</h3><form id="createBook" class="tool-form"><label for="bookCode">Código interno</label><input id="bookCode" required><label for="isbn">ISBN</label><input id="isbn"><label for="bookTitle">Título</label><input id="bookTitle" required><label for="author">Autor</label><input id="author" required><label for="price">Precio de venta (MXN)</label><input id="price" inputmode="decimal" required><label for="cost">Costo conocido (MXN)</label><input id="cost" inputmode="decimal"><button>Guardar libro</button></form>
+</div><div id="catalogLocationForm" hidden><h3>Nueva zona de inventario</h3><form id="createLocation" class="tool-form"><label for="locationName">Nombre de la zona</label><input id="locationName" required maxlength="240"><button>Guardar zona</button></form></div></section>
+<section id="history" class="panel" hidden aria-labelledby="historyTitle">
+  <h2 id="historyTitle">Archivo histórico</h2><div class="history-work">
+  <p id="historyPeriod"></p><a href="/gestion#informes" data-route>Ver operaciones del piloto en Informes</a>
+  <form class="tool-form" id="historyFilters">
+    <label for="historyMode">Consulta del archivo</label>
+    <select id="historyMode"><option value="ventas">Ventas por día y tipo</option><option value="pagos">Cobros por día y forma de pago</option><option value="excepciones">Documentos por revisar</option><option value="diferencias">Diferencias de cobro de todo el archivo</option><option value="fiscal">Conciliación de comprobantes fiscales</option><option value="pedidos">Pedidos pendientes</option></select>
+    <div class="field" id="historyStartField"><label for="historyStart">Desde</label><input type="date" id="historyStart" required></div>
+    <div class="field" id="historyEndField"><label for="historyEnd">Hasta</label><input type="date" id="historyEnd" required></div>
+    <button>Consultar</button><button type="button" class="quiet" id="historyAll" hidden>Todo el archivo</button>
+  </form>
+  <div id="historyDetail" hidden>
+    <button type="button" class="quiet" id="historyBack">Volver</button>
+    <h3 id="historyDetailTitle" tabindex="-1"></h3>
+    <dl id="historyFacts"></dl>
+    <details id="historyFileRefs" hidden><summary>Identificar el archivo original</summary><dl id="historyRefList"></dl></details>
+    <div class="doc-actions" id="historyFiscalSections" role="group" aria-label="Detalle del comprobante" hidden><button type="button" class="quiet" id="historyCandidates">Facturas de origen</button><button type="button" class="quiet" id="historyVerifiedDocs">Documentos verificados</button><button type="button" id="historyXmlOriginal" hidden>Descargar XML original</button></div>
+    <div class="doc-actions" id="historySections" role="group" aria-label="Detalle del documento" hidden><button type="button" class="quiet" id="historyLines">Partidas</button><button type="button" class="quiet" id="historyCollections">Cobros</button></div>
+  </div>
+  <p id="historySummary"></p><section id="historyTotals" aria-labelledby="historyTotalsTitle" hidden></section><p id="historyStatus" role="status"></p><div id="historyRows" class="table-scroll"></div>
+  <button type="button" class="quiet" id="historyExport" hidden>Descargar esta página en CSV</button>
+  <div class="doc-actions" id="historyPaging" hidden><button type="button" class="quiet" id="historyPrev">Anterior</button><span id="historyPage"></span><button type="button" class="quiet" id="historyNext">Siguiente</button></div>
+</div></section>
+<section id="reports" hidden aria-labelledby="reportsTitle"><h2 id="reportsTitle">Informes</h2>
+
+<nav id="reportLibrary" aria-label="Informes disponibles"></nav><div class="report-work"><div class="report-head"><h3 id="reportHeading">Resultados</h3><a id="historyFromReports" href="/gestion#historia" data-route hidden>Consultar archivo histórico</a></div><p id="reportSalesScope" hidden></p>
+<form id="reportForm" class="tool-form"><div class="filter-field report-select"><label for="reportName">Informe</label><select id="reportName"></select></div><div class="filter-field"><label for="startDate">Desde</label><input type="date" id="startDate" required></div><div class="filter-field"><label for="endDate">Hasta</label><input type="date" id="endDate" required></div><button>Aplicar filtros</button></form>
+<p class="report-zone" id="reportContext"></p><div id="result" class="table-scroll"></div><div id="reportActions" hidden><button id="previous" class="quiet">Anterior</button><button id="next" class="quiet">Siguiente</button><button id="export" class="quiet">Descargar informe completo (CSV)</button></div></div></section>
+</div>
+<dialog id="reportSource" aria-labelledby="sourceTitle">
+  <div class="section-head"><h2 id="sourceTitle"></h2><button type="button" class="quiet" id="sourceClose" autofocus>Cerrar detalle</button></div>
+  <button type="button" class="quiet" id="sourceBack" hidden>Volver al documento anterior</button>
+  <p id="sourceStatus" role="status"></p><div id="sourceContent"></div>
+  <div class="doc-actions" id="sourcePaging" hidden><button class="quiet" id="sourcePrev">Anterior</button><span id="sourcePage"></span><button class="quiet" id="sourceNext">Siguiente</button></div>
+</dialog>

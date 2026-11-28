@@ -1,0 +1,33 @@
+#myReceiptDialog{width:min(48rem,calc(100% - 1.5rem));max-height:90dvh;box-sizing:border-box;overflow:auto;padding:1.2rem;border:1px solid var(--line,#c7cbc5);border-radius:.8rem;color:var(--ink,#28334a);background:white}
+#myReceiptDialog::backdrop{background:#17203580}
+#myReceiptDialog header,#myReceiptDialog nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+#myReceiptDialog h2{margin:0;font-size:1.35rem}#myReceiptDialog h3{margin:.7rem 0}
+#myReceiptDialog form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;align-items:end;margin:1rem 0}
+#myReceiptDialog label{display:grid;gap:.24rem;font-size:.8rem;font-weight:600}
+#myReceiptDialog input,#myReceiptDialog select{width:100%;min-width:0;min-height:42px;box-sizing:border-box;font:inherit}
+#myReceiptDialog [data-status]{margin:.7rem 0;font-size:.85rem}
+#myReceiptDialog table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.86rem}
+#myReceiptDialog td,#myReceiptDialog th{padding:.35rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid var(--line,#c7cbc5)}
+#myReceiptDialog .mesa-sort{display:inline-block;width:100%;min-width:0;min-height:40px;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;overflow-wrap:anywhere}
+#myReceiptDialog th[aria-sort] .mesa-sort{color:var(--green,#354e43)}
+#myReceiptDialog td small{display:block;color:var(--muted,#57645b);font-size:.72rem}
+#myReceiptDialog .receipt-note{margin:.55rem 0;color:var(--muted,#57645b);font-size:.85rem}
+#myReceiptDialog .receipt-link{padding:.16rem .06rem;min-height:32px;border:0;background:none;color:var(--green,#354e43);text-decoration:underline}
+#myReceiptDialog [data-pages]{justify-content:flex-end;margin-top:.75rem}
+#myReceiptDialog [data-detail] pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:.7rem 0;font: .85rem/1.45 monospace}
+#myReceiptDialog [data-detail]{margin-top:.65rem}
+@media(max-width:560px){
+  #myReceiptDialog{padding:.75rem}
+  #myReceiptDialog form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #myReceiptDialog table{font-size:.76rem}
+  #myReceiptDialog td,#myReceiptDialog th{padding:.24rem .12rem}
+  #myReceiptDialog .receipt-link{min-height:44px}
+}
+
+#myReceiptDialog [data-receipt-scan]{margin-top:.65rem}
+#myReceiptDialog [data-receipt-scan] summary{cursor:pointer;padding:.45rem 0}
+#myReceiptDialog [data-receipt-scan] form{grid-template-columns:minmax(0,1fr) auto;margin:.4rem 0}
+#myReceiptDialog [data-scan-result]{grid-column:1/-1;margin:0;font-weight:600}
+@media(max-width:560px){
+  #myReceiptDialog [data-receipt-scan] form{grid-template-columns:minmax(0,1fr)}
+}

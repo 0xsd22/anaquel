@@ -1,0 +1,12 @@
+.sr-workspace{display:grid;gap:1rem;max-width:78rem;min-width:0}.sr-workspace [hidden]{display:none!important}.sr-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:1rem}
+.sr-workspace :is(h2,h3,p){margin:.25rem 0 .65rem}.sr-workspace h3{font-size:.95rem}.sr-workspace header p,.sr-workspace small,.sr-line p:not(.sr-error){font-size:.82rem;color:var(--muted)}
+.sr-workspace :is(.mesa-card,label,.sr-line>div){min-width:0}.sr-workspace label{display:grid;gap:.25rem;font-size:.84rem;font-weight:650}
+.sr-workspace input{box-sizing:border-box;width:100%;min-width:0;min-height:43px;padding:.5rem .6rem;color:var(--ink);border:1px solid #a4b6ac;border-radius:5px;background:white;font:inherit}
+.sr-back,.sr-link{color:var(--brand);font-weight:650}.sr-back{justify-self:start}.sr-link{background:none;border:0;text-decoration:underline;cursor:pointer;padding:.26rem 0;font-size:.82rem}
+.sr-fields,.sr-scan,.sr-correction{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;align-items:end}.sr-scan,.sr-correction{grid-template-columns:minmax(0,1fr) auto}
+.sr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}.sr-line,.sr-summary li{display:grid;grid-template-columns:minmax(0,1fr) minmax(4.6rem,6rem);gap:.25rem .8rem;border-top:1px solid var(--line);padding:.6rem 0;overflow-wrap:anywhere}
+.sr-line .sr-error{grid-column:1/-1}.sr-error,.sr-workspace [role=alert]{color:#854524}.sr-workspace .sr-error:empty,.sr-workspace [role=status]:empty,.sr-workspace [role=alert]:empty{display:none}
+.sr-issue{padding:.65rem 0;border-top:1px solid var(--line);display:grid;gap:.3rem}.sr-issue>p{color:#844425}.sr-choice{width:100%;padding:.5rem;text-align:left;border:1px solid var(--line);border-radius:4px;background:white;cursor:pointer;color:var(--ink)}
+.sr-workspace small{display:block}.sr-summary{list-style:none;padding:0}.sr-summary li>strong{text-align:right}.sr-workspace [data-sr=count]{font-weight:600}
+@media(max-width:840px){.sr-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.sr-fields{grid-template-columns:1fr}.sr-workspace .mesa-card{padding:.85rem}.sr-workspace .sr-link{min-height:38px}.sr-scan,.sr-correction{grid-template-columns:1fr}.sr-scan button,.sr-correction button{justify-self:start}}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#293956">
+<title>Anaquel · Librería</title>
+<link rel="stylesheet" href="/mesa.css"><link rel="stylesheet" href="/mesa_nav.css"><link rel="stylesheet" href="/mesa_producto.css"><link rel="stylesheet" href="/mesa_ventas.css"><link rel="stylesheet" href="/mesa_inventario.css"><link rel="stylesheet" href="/mesa_importar_inventario.css"><link rel="stylesheet" href="/mesa_devolver_escaner.css"><link rel="stylesheet" href="/mesa_operaciones.css">
+<link rel="stylesheet" href="/mesa_filtros_libros.css"><link rel="stylesheet" href="/mesa_autocompletar_producto.css"><script defer src="/mesa_autocompletar_producto.js"></script><script defer src="/mesa_orden.js"></script><script defer src="/mesa_ranking.js"></script><script defer src="/mesa_filtros_libros.js"></script><script defer src="/mesa_sesion.js"></script><link rel="stylesheet" href="/mesa_series_ventas.css"><script defer src="/mesa_series_ventas.js"></script><script defer src="/mesa_ventas.js"></script><script defer src="/etiquetas.js"></script><script defer src="/mesa_devolver_escaner.js"></script><script defer src="/mesa_importar_inventario.js"></script><script defer src="/mesa_conteo.js"></script><script defer src="/mesa_inventario.js"></script><script defer src="/mesa_reposicion.js"></script><script defer src="/mesa_movimientos_producto.js"></script><script defer src="/arqueo.js"></script><script defer src="/tarjetas.js"></script><script defer src="/mesa_revision_pedido.js"></script><script defer src="/mesa_cotejo_terminal.js"></script><script defer src="/mesa_vales_archivo.js"></script><script defer src="/mesa_operaciones.js"></script><script defer src="/mesa_inicio.js"></script><script defer src="/mesa_producto.js"></script><script defer src="/mesa_nav.js"></script><link rel="stylesheet" href="/mesa_facturacion.css"><script defer src="/mesa_global_ensayo.js"></script><script defer src="/mesa_global_diaria.js"></script><script defer src="/mesa_facturas_globales.js"></script><script defer src="/mesa_egresos.js"></script><script defer src="/mesa_clasificacion_fiscal.js"></script><script defer src="/mesa_cobertura_facturas.js"></script><script defer src="/mesa_facturacion.js"></script><link rel="stylesheet" href="/mesa_propiedad.css"><script defer src="/mesa_lotes.js"></script><script defer src="/mesa_revision_apertura.js"></script><script defer src="/mesa_propiedad.js"></script><link rel="stylesheet" href="/mesa_pedidos_proveedor.css"><script defer src="/mesa_pedidos_proveedor.js"></script><script defer src="/mesa_claves.js"></script><script defer src="/mesa.js"></script>
+<link rel="stylesheet" href="/mesa_comprobante_devolucion.css"><script defer src="/mesa_comprobante_devolucion.js"></script>
+<link rel="stylesheet" href="/mesa_devoluciones_historicas.css"><script defer src="/mesa_devoluciones_historicas.js"></script>
+<link rel="stylesheet" href="/comprobante_efectivo.css">
+</head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast"><div class="mast-inner">
+<button type="button" id="menu-open" aria-label="Abrir menú de navegación" aria-controls="nav-drawer" aria-expanded="false" aria-haspopup="dialog" hidden><span class="menu-glyph" aria-hidden="true"></span></button>
+<a class="marca" href="/app/inicio" aria-label="Anaquel · Inicio"><i class="sello" aria-hidden="true">a</i>Anaquel</a>
+<div id="tools" hidden><button id="search-open" class="head-button" aria-label="Buscar en Anaquel"><span class="glass" aria-hidden="true"></span><span class="hide-small">Buscar</span><kbd>⌘ K</kbd></button>
+<button id="account" class="avatar" aria-label="Ver mi cuenta" aria-haspopup="dialog"></button></div>
+</div></header>
+<div class="shell-layout">
+<aside id="sidebar-host" hidden>
+  <nav id="section-bar" aria-label="Secciones de Anaquel" hidden>
+    <div id="nav-main"></div>
+    <a id="cash-link" href="/app/caja" hidden>Punto de venta<span aria-hidden="true">→</span></a>
+  </nav>
+</aside>
+<main id="contenido" tabindex="-1">
+<section id="signin" hidden><h1>Entrar a Anaquel</h1><form id="login-form"><label for="key">Clave individual</label><input id="key" autocomplete="current-password" type="password" required><button class="mesa-button primary">Entrar</button></form><p id="login-status" role="status"></p></section>
+<aside class="mesa-recovery" id="pending-command" role="status" hidden><span id="recovery-text">Hay una operación pendiente de confirmar.</span><button class="mesa-button" id="recover">Recuperar operación</button></aside>
+<div id="workspace-root" aria-live="off"><p class="loading" role="status">Abriendo Anaquel…</p></div>
+</main>
+</div>
+<dialog id="nav-drawer" aria-labelledby="drawer-title">
+  <header class="drawer-header"><h2 id="drawer-title">Menú de Anaquel</h2><button id="nav-close" type="button" aria-label="Cerrar menú">×</button></header>
+  <div id="drawer-links"></div>
+</dialog>
+<dialog id="finder"><div class="dialog-title"><h2>Buscar en Anaquel</h2><button type="button" class="close-dialog" aria-label="Cerrar búsqueda">×</button></div><label class="searchbox"><span class="glass" aria-hidden="true"></span><input id="finder-input" type="search" placeholder="Producto, autor, editorial, distribuidor o folio" autocomplete="off" maxlength="240" aria-label="Buscar sección, título, ISBN, código, autor, editorial, distribuidor, categoría o folio"></label><div id="finder-results"></div></dialog>
+<dialog id="user-dialog"><div class="dialog-title"><h2>Mi cuenta</h2><button type="button" class="close-dialog" aria-label="Cerrar cuenta">×</button></div><p id="user-facts"></p><button type="button" id="agent-keys-open" class="mesa-button" aria-haspopup="dialog" hidden>Claves de API</button> <button id="signout" class="mesa-button">Cerrar sesión</button><p role="status" id="logout-status"></p></dialog>
+<dialog id="agent-keys-dialog" aria-labelledby="agent-keys-title">
+  <header class="dialog-title"><h2 id="agent-keys-title">Claves de API</h2><button type="button" class="close-dialog" aria-label="Cerrar claves de API">×</button></header>
+  <p id="agent-keys-scope"></p>
+  <p id="agent-keys-status" role="status"></p>
+  <section id="agent-key-reveal" hidden>
+    <label for="agent-key-value">Clave generada</label>
+    <p>Guárdela ahora. Se muestra una sola vez.</p>
+    <input id="agent-key-value" type="text" readonly autocomplete="off" spellcheck="false">
+    <div class="ak-actions"><button type="button" id="agent-key-copy" class="mesa-button primary">Copiar clave</button><button type="button" id="agent-key-done" class="mesa-button">Listo</button></div>
+  </section>
+  <section id="agent-key-list-view">
+    <button type="button" id="agent-key-new" class="mesa-button primary">Crear clave</button>
+    <button type="button" id="agent-key-reload" class="mesa-button" hidden>Actualizar lista</button>
+    <ul id="agent-key-list" aria-label="Claves de API"></ul>
+    <div class="ak-actions ak-resources"><a href="/guia-de-agentes" target="_blank" rel="noopener">Guía de integración</a><a href="/descargas/anaquel" download="anaquel">Descargar CLI</a></div>
+  </section>
+  <form id="agent-key-form" hidden>
+    <label for="agent-key-name">Nombre de la integración</label>
+    <input id="agent-key-name" maxlength="80" required autocomplete="off" placeholder="Ej. Consulta de inventario">
+    <label for="agent-key-mode">Permiso</label>
+    <select id="agent-key-mode"><option value="lectura">Solo lectura</option><option value="lectura_escritura">Lectura y escritura</option></select>
+    <div class="ak-actions"><button class="mesa-button primary">Generar clave</button><button type="button" class="mesa-button" id="agent-key-cancel">Cancelar</button></div>
+  </form>
+</dialog>
+</body></html>

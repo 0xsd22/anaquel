@@ -1,0 +1,23 @@
+@font-face {font-family:Montserrat;src:url("/fonts/montserrat.woff2") format("woff2");font-weight:100 900}
+@font-face {font-family:"Source Code Pro";src:url("/fonts/source-code-pro.woff2") format("woff2");font-weight:200 900}
+* {box-sizing:border-box}
+body {margin:0;background:#f2f2f2;color:#293956;font:1rem/1.4 Montserrat,Arial,sans-serif}
+.controls,.stock-label {margin:1.4rem auto;width:min(94%,32rem)}
+.controls h1 {font-size:1.4rem}
+button {background:#293956;color:#f2e3cf;border:0;border-radius:.35rem;padding:.8rem 1rem;font:600 1rem "Source Code Pro",monospace;cursor:pointer}
+button:focus-visible {outline:3px solid #bd6500;outline-offset:3px}
+.stock-label {width:62mm;height:54mm;padding:3mm;overflow:hidden;color:#000;background:#fff;box-shadow:0 1px 6px #aaa;display:flex;flex-direction:column;align-items:center;gap:.8mm}
+.stock-label h2 {align-self:stretch;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:650 3.3mm/1.15 Montserrat,Arial,sans-serif}
+.stock-label strong {align-self:stretch;font:700 4mm/1.08 Montserrat,Arial,sans-serif}
+.stock-label svg {display:block;flex:none;margin-top:1mm}
+.stock-label small {margin:.8mm 0;font:2.8mm/1.2 Arial,sans-serif}
+.readable {max-width:100%;margin:0;overflow-wrap:anywhere;white-space:pre-wrap;font:3mm/1.18 "Source Code Pro",monospace}
+@page {size:62mm 54mm;margin:0}
+@media print {
+  html,body {width:62mm;margin:0;padding:0;background:white}
+  .controls {display:none}
+  .stock-label {box-shadow:none;margin:0;break-inside:avoid;print-color-adjust:exact}
+}
+
+.batch-controls {display:flex;gap:.5rem;flex-wrap:wrap}
+@media print {.stock-label + .stock-label {break-before:page}}
