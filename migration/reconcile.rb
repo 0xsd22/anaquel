@@ -1,5 +1,4 @@
 require "csv"
-require "bigdecimal"
 require "fileutils"
 # Compare independently exported source/target totals. A missing side is distinct from zero.
 class Reconciliation

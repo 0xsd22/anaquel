@@ -2,7 +2,20 @@
 
 **Tu librería, en orden.** Un sistema de gestión de librerías en español: punto de venta, inventario, catálogo, compras, consignaciones, apartados, precios, informes y API para agentes.
 
-[Abrir la demo pública](https://anaquel-demo-production.up.railway.app)
+[Abrir la demo pública](https://www.anaquel.xyz)
+
+## Documentación para tu librería y tu agente
+
+Empieza por el [manual de instalación y operación](docs/README.md). Las guías están en inglés para lectores de cualquier país y conservan los nombres de la interfaz en español.
+
+- [Configurar un agente: primeros pasos y encargos listos para copiar](docs/agents.md)
+- [Desplegar con Railway + Neon, dominio, credenciales y respaldos](docs/deployment.md)
+- [Lectores de códigos, impresoras y terminales de pago](docs/hardware.md)
+- [Adaptar moneda, impuestos, idioma y fechas para otro país](docs/international.md)
+- [México: SAT/CFDI, entorno de pruebas y límites actuales](docs/mexico-sat.md)
+- [Extraer y migrar catálogo e históricos desde Geslib u otro sistema](docs/migration.md)
+
+El código actual tiene supuestos de México (MXN, interfaz en español y parte de las fechas). No ofrece todavía configuración fiscal universal ni un importador completo de históricos para cualquier sistema. Las guías distinguen las funciones disponibles de las adaptaciones necesarias. Los agentes deben leer [AGENTS.md](AGENTS.md).
 
 ## Probar la demo
 
@@ -35,9 +48,9 @@ La facturación individual permite generar, descargar e imprimir comprobantes de
 
 ## Desplegar la demo
 
-El `Dockerfile` arranca la demo aislada, sin credenciales externas. Configura un único servicio con una réplica y un dominio HTTPS. No necesita Postgres ni un volumen persistente. El estado de visitantes vive en almacenamiento temporal y no se comparte entre réplicas.
+El `Dockerfile` arranca la demo aislada, sin credenciales externas. Configura un único servicio con una réplica y un dominio HTTPS. No necesita Postgres. Sin volumen, el estado vive en almacenamiento temporal; con `ANAQUEL_DEMO_DATA_DIR` en un volumen privado, sobrevive a despliegues. Los espacios no se comparten entre réplicas.
 
-En Railway, guarda estos ajustes directamente en el servicio: Dockerfile detectado en `Dockerfile`, comando `bundle exec ruby bin/demo.rb`, healthcheck `/health` con 120 segundos de espera, una réplica y reinicio `ON_FAILURE` con tres reintentos. Deja vacío el campo Railway Config File. No se utiliza el formato obsoleto `railway.json`.
+En Railway, guarda estos ajustes directamente en el servicio: Dockerfile detectado en `Dockerfile`, comando `/app/bin/demo-entrypoint bundle exec ruby bin/demo.rb`, healthcheck `/health` con 120 segundos de espera, una réplica y reinicio `ON_FAILURE` con tres reintentos. Deja vacío el campo Railway Config File. No se utiliza el formato obsoleto `railway.json`.
 
 ```sh
 docker build -t anaquel .
@@ -66,6 +79,7 @@ Las escrituras de la API requieren `Idempotency-Key`. Consulta `/guia-de-agentes
 
 ```sh
 bundle exec ruby test/demo.rb
+bundle exec ruby test/sesiones_web.rb
 bundle exec ruby test/commitments.rb
 bundle exec ruby test/ventas_comparativo.rb
 bundle exec ruby test/conteo_fisico.rb

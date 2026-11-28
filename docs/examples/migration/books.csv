@@ -1,0 +1,3 @@
+legacy_id,isbn,internal_code,title,author,price_cents,cost_cents
+BOOK-001,,DEMO-001,The Example Book,Example Author,15000,7500
+BOOK-002,,DEMO-002,Another Fictional Book,Sample Author,22000,
