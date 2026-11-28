@@ -5,6 +5,12 @@
   const home=document.createElement("a");home.href="/";home.textContent="Explorar";
   const reset=document.createElement("button");reset.type="button";reset.textContent="Reiniciar mi demo";
   bar.append(label,home,reset);document.body.prepend(bar);
+  const footer=document.createElement("footer");footer.className="anaquel-demo-footer";
+  const brand=document.createElement("span");brand.textContent="Anaquel";
+  const repo=document.createElement("a");repo.href="https://github.com/0xsd22/anaquel";
+  repo.target="_blank";repo.rel="noopener noreferrer";repo.textContent="Ver código en GitHub ↗";
+  repo.setAttribute("aria-label","Ver el código de Anaquel en GitHub (abre una pestaña nueva)");
+  footer.append(brand,repo);document.body.append(footer);
   const form=document.querySelector("#login-form");
   const status=document.createElement("p");status.setAttribute("role","status");
   async function start(role,resetting=false){

@@ -12,3 +12,8 @@
 .anaquel-demo-welcome .demo-note{font-size:.875rem;color:#50685e}
 @media(max-width:540px){.demo-roles{grid-template-columns:1fr}.anaquel-demo-welcome{margin:2rem auto}.anaquel-demo-bar{justify-content:flex-start}.anaquel-demo-bar span{width:100%}}
 @media print{.anaquel-demo-bar{display:none}.anaquel-demo-welcome{display:none}}
+
+body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
+.anaquel-demo-footer{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:.25rem clamp(1rem,3vw,2.5rem) calc(.25rem + env(safe-area-inset-bottom));background:#173f3b;color:#fff;border-top:1px solid #315a50;font:500 .875rem/1.4 Montserrat,system-ui,sans-serif}
+.anaquel-demo-footer>span{font-weight:650}.anaquel-demo-footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:.2em}.anaquel-demo-footer a:hover{color:#e5bc79}.anaquel-demo-footer a:focus-visible{outline:3px solid #e5bc79;outline-offset:3px;border-radius:2px}
+@media print{body{padding-bottom:0}.anaquel-demo-footer{display:none}}
