@@ -37,7 +37,7 @@ La facturación individual permite generar, descargar e imprimir comprobantes de
 
 El `Dockerfile` arranca la demo aislada, sin credenciales externas. Configura un único servicio con una réplica y un dominio HTTPS. No necesita Postgres ni un volumen persistente. El estado de visitantes vive en almacenamiento temporal y no se comparte entre réplicas.
 
-En Railway, guarda estos ajustes directamente en el servicio: builder `DOCKERFILE`, Dockerfile `Dockerfile`, comando `bundle exec ruby bin/demo.rb`, healthcheck `/health` con 120 segundos de espera, una réplica y reinicio `ON_FAILURE` con tres reintentos. Deja vacío el campo Railway Config File. No se utiliza el formato obsoleto `railway.json`.
+En Railway, guarda estos ajustes directamente en el servicio: Dockerfile detectado en `Dockerfile`, comando `bundle exec ruby bin/demo.rb`, healthcheck `/health` con 120 segundos de espera, una réplica y reinicio `ON_FAILURE` con tres reintentos. Deja vacío el campo Railway Config File. No se utiliza el formato obsoleto `railway.json`.
 
 ```sh
 docker build -t anaquel .
