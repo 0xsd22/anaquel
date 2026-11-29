@@ -24,13 +24,13 @@
   closeVideo.setAttribute("aria-label","Cerrar video");
   const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="none";
   video.setAttribute("aria-label","Video de demostración de Anaquel");
-  const videoFallback=document.createElement("a");videoFallback.href="/anaquel-demo.mp4?v=ebebd6099d7f";videoFallback.textContent="Abrir el video";
+  const videoFallback=document.createElement("a");videoFallback.href="/anaquel-demo.mp4?v=34139211f371";videoFallback.textContent="Abrir el video";
   video.append(videoFallback);videoHeader.append(videoTitle,closeVideo);videoDialog.append(videoHeader,video);document.body.append(videoDialog);
   let videoOpener=null;
   function openVideo(event){
     videoOpener=event.currentTarget;
     if(document.querySelector("#nav-drawer[open]"))document.querySelector("#nav-close").click();
-    if(!video.getAttribute("src"))video.src="/anaquel-demo.mp4?v=ebebd6099d7f";
+    if(!video.getAttribute("src"))video.src="/anaquel-demo.mp4?v=34139211f371";
     videoDialog.showModal();video.play().catch(()=>{});
   }
   closeVideo.onclick=()=>videoDialog.close();
